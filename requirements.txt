@@ -1,0 +1,7 @@
+Flask==3.1.2
+rapidfuzz>=3.6
+requests>=2.31
+edge-tts>=6.1
+gTTS>=2.5
+# Optional: offline speech recognition (see manual, section 4)
+vosk==0.3.45

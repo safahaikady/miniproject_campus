@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusVoice · Admin</title>
+<style>
+:root{--bg:#070b1d;--card:#0f1735;--line:#22305e;--ink:#eaf0ff;--mut:#95a7d6;--cy:#22d3ee;--sa:#ffb020;--gr:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(100% 80% at 10% 0,#0d1740,var(--bg));color:var(--ink);font:15px/1.45 "Segoe UI","Nirmala UI","Noto Sans Kannada",system-ui,sans-serif;padding:28px}
+h1{margin:0 0 4px;font-size:26px}h1 span{color:var(--cy)}p.sub{margin:0 0 22px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card small{color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-size:11px}.card b{display:block;font-size:30px;margin-top:4px}
+.ok{color:var(--gr)}.warn{color:var(--sa)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--cy),#8b5cf6)}.bar span{min-width:110px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.pill{padding:2px 9px;border-radius:99px;background:#16224d;border:1px solid var(--line);font-size:12px}
+a{color:var(--cy)}.sys li{margin:4px 0}
+</style></head><body>
+<h1>CampusVoice <span>Admin</span></h1>
+<p class="sub">Usage analytics for the kiosk · refreshes every 10 s · <a href="/">open kiosk</a> · <a href="/api/status">raw health JSON</a></p>
+<div class="grid" id="kpis"></div>
+<div class="cols">
+  <div class="card"><small>Languages</small><div id="lang"></div></div>
+  <div class="card"><small>Top intents</small><div id="intent"></div></div>
+  <div class="card"><small>System health</small><ul class="sys" id="sys"></ul></div>
+</div>
+<div class="card"><small>Recent queries</small>
+<table><thead><tr><th>Time</th><th>Heard</th><th>Lang</th><th>Intent</th><th>Entity</th><th>Conf.</th><th>ms</th><th>Input</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bars(el,arr){const m=Math.max(1,...arr.map(a=>a.n));el.innerHTML=arr.map(a=>`<div class="bar"><span>${esc(a.k)}</span><i style="width:${a.n/m*60}%"></i>${a.n}</div>`).join('')||'<p class="sub">No data yet</p>'}
+async function load(){
+  const [s,h]=await Promise.all([fetch('/api/admin/stats').then(r=>r.json()),fetch('/api/status').then(r=>r.json())]);
+  const fb=s.total?(100*s.fallbacks/s.total).toFixed(1):'0.0';
+  $('#kpis').innerHTML=[['Total queries',s.total],['Avg response',(s.avg_latency_ms??0)+' ms'],['Slowest',(s.max_latency_ms??0)+' ms'],
+    ['Not understood',fb+' %'],['Avg rating',s.avg_rating?s.avg_rating+' / 5':'—'],['Ratings',s.ratings]].map(([k,v])=>`<div class="card"><small>${k}</small><b>${v}</b></div>`).join('');
+  bars($('#lang'),s.by_lang);bars($('#intent'),s.by_intent);
+  const f=(ok,t)=>`<li class="${ok?'ok':'warn'}">${ok?'●':'○'} ${t}</li>`;
+  $('#sys').innerHTML=f(h.database.ok,'SQLite database')+f(h.nlu.engine==='rapidfuzz','NLU: '+h.nlu.engine)+f(h.vosk.loaded,'Vosk offline STT '+(h.vosk.loaded?'loaded':'not loaded'))
+    +f(h.tts.sarvam.configured,'Sarvam AI key '+(h.tts.sarvam.configured?'set':'not set'))+f(h.tts.edge_tts.installed,'Edge-TTS installed')+f(h.tts.cache_files>0,'Audio cache: '+h.tts.cache_files+' files')+f(h.internet,'Internet '+(h.internet?'reachable':'offline'));
+  $('#rows').innerHTML=s.recent.map(r=>`<tr><td>${esc(r.ts)}</td><td>${esc(r.text)}</td><td><span class="pill">${esc(r.lang)}</span></td><td>${esc(r.intent)}</td><td>${esc(r.entity)}</td><td>${r.confidence}</td><td>${r.latency_ms}</td><td>${esc(r.source)}</td></tr>`).join('');
+}
+load();setInterval(load,10000);
+</script></body></html>

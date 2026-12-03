@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusVoice Kiosk · SMVITM</title>
+  <meta name="theme-color" content="#070b1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2322d3ee'/%3E%3Crect x='7' y='9' width='18' height='12' rx='5' fill='%23071030'/%3E%3Ccircle cx='12.5' cy='15' r='2' fill='%237df9ff'/%3E%3Ccircle cx='19.5' cy='15' r='2' fill='%237df9ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mitra.css') }}">
+</head>
+<body class="standby" data-lang="en">
+
+  <!-- animated background (pure CSS, GPU friendly) -->
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grid"></i></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+          <rect x="7" y="9" width="18" height="12" rx="5" fill="#071030"/><circle cx="12.5" cy="15" r="2" fill="#7df9ff"/><circle cx="19.5" cy="15" r="2" fill="#7df9ff"/><path d="M13 24h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <b>CampusVoice</b>
+        <small data-i18n="college">SMVITM · Bantakal, Udupi</small>
+      </span>
+    </div>
+
+    <div class="clock" id="clock" aria-live="off"><b id="clock-time">--:--</b><small id="clock-date"></small></div>
+
+    <div class="top-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="tu">ತುಳು</button>
+      </div>
+      <div class="net" id="net" title="Connectivity"><i></i><span id="net-text">Online</span></div>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- ============ MITRA ============ -->
+    <section class="mitra-panel" id="mitra-panel">
+      <div class="mitra-stage" id="mitra-stage">
+        <div class="halo-ring"></div>
+        <div class="state-chip" id="state-chip"><i></i><span id="state-text">Ready</span></div>
+        {% include 'mitra.svg.html' %}
+      </div>
+
+      <!-- shown on the standby screen -->
+      <div class="standby-only" id="standby-block">
+        <h1 class="hello" id="hello">Namaste <span>·</span> ನಮಸ್ಕಾರ</h1>
+        <p class="tagline" data-i18n="tagline">I am Mitra, your friendly campus guide. Choose your language to begin.</p>
+        <div class="lang-cards">
+          <button class="lang-card" data-start="en"><b>English</b><small>Speak or tap</small></button>
+          <button class="lang-card" data-start="kn"><b>ಕನ್ನಡ</b><small>ಮಾತನಾಡಿ ಅಥವಾ ಒತ್ತಿ</small></button>
+          <button class="lang-card" data-start="tu"><b>ತುಳು</b><small>ಪಂಡ್ಲೆ ಅತ್ತಂಡ ಒತ್ತ್ಲೆ</small></button>
+        </div>
+        <p class="offline-note" id="standby-note"></p>
+      </div>
+
+      <!-- shown while the kiosk is active -->
+      <div class="active-only">
+        <div class="bubble" id="bubble">
+          <span class="you" id="bubble-you"></span>
+          <span class="status" id="bubble-status">Tap the microphone and ask me anything.</span>
+        </div>
+        <div class="mic-row">
+          <button class="mic" id="mic" aria-label="Tap to speak">
+            <span class="mic-ring"></span><span class="mic-ring r2"></span>
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          </button>
+          <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="kbd-toggle" id="kbd-toggle" title="Type instead" aria-label="Type instead">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+          </button>
+        </div>
+        <form class="type-row" id="type-form" hidden autocomplete="off">
+          <input id="type-input" type="text" placeholder="Type your question…" aria-label="Type your question">
+          <button type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ANSWER + MAP ============ -->
+    <section class="info-panel active-only">
+      <article class="answer glass" id="answer" aria-live="polite">
+        <div class="answer-empty" id="answer-empty">
+          <h2 data-i18n="try_title">Try asking</h2>
+          <ul class="examples" id="examples"></ul>
+        </div>
+        <div class="answer-body" id="answer-body" hidden>
+          <header class="answer-head">
+            <h2 id="answer-title"></h2>
+            <span class="badge" id="answer-badge"></span>
+          </header>
+          <p class="answer-text" id="answer-text"></p>
+          <div class="answer-blocks" id="answer-blocks"></div>
+          <footer class="answer-foot">
+            <div class="chips" id="suggestions"></div>
+            <div class="rate" id="rate" hidden>
+              <span data-i18n="helpful">Was this helpful?</span>
+              <button data-r="5" aria-label="Helpful">👍</button><button data-r="2" aria-label="Not helpful">👎</button>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <article class="map-card glass">
+        <div class="map-wrap">
+          <div class="map-title">
+            <b data-i18n="map_title">Campus Map</b>
+            <span class="legend">
+              <i class="lg here"></i><em data-i18n="lg_here">You are here</em>
+              <i class="lg acad"></i><em data-i18n="lg_acad">Academic</em>
+              <i class="lg fac"></i><em data-i18n="lg_fac">Facilities</em>
+              <i class="lg res"></i><em data-i18n="lg_res">Residence</em>
+            </span>
+          </div>
+          <div id="map" class="map" role="img" aria-label="Campus map"></div>
+        </div>
+        <aside class="route-panel" id="route-panel">
+          <div class="route-empty" id="route-empty" data-i18n="route_empty">Ask “Where is the library?” and I will light up the way.</div>
+          <div class="route-body" id="route-body" hidden>
+            <small data-i18n="destination">Destination</small>
+            <h3 id="route-dest"></h3>
+            <div class="route-meta"><span id="route-dist"></span><span id="route-time"></span></div>
+            <ol id="route-steps"></ol>
+          </div>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <nav class="quick active-only" id="quick" aria-label="Quick actions"></nav>
+
+  <div class="idle-hint" id="idle-hint" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/mascot.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

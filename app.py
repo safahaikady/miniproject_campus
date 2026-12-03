@@ -1,0 +1,349 @@
+"""
+CampusVoice Kiosk - Flask server
+================================
+Offline multilingual (Kannada / Tulu / English) voice assistant for SMVITM.
+
+    python app.py            ->  http://localhost:5000
+
+Routes
+    /                  kiosk display (Mitra + map)
+    /admin             usage dashboard (queries, languages, latency, ratings)
+    /api/status        health check (database, NLU, Vosk, TTS engines, network)
+    /api/query         POST {text|intent[,entity],lang}  -> answer JSON
+    /api/tts           POST {text,lang} -> audio  (dual-engine, 503 => browser voice)
+    /api/stt           POST raw 16 kHz mono WAV (?lang=en) -> {text}   (Vosk, offline)
+    /api/map           campus map geometry + walkway graph
+    /api/feedback      POST {rating 1-5, query_id}
+"""
+from __future__ import annotations
+
+import os
+import socket
+import sys
+import time
+
+from flask import Flask, Response, jsonify, render_template, request
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+
+from src.database import db_setup                      # noqa: E402
+from src.nlu.entities import ENTITIES                  # noqa: E402
+from src.nlu.matcher import Matcher, has_kannada       # noqa: E402
+from src.nlu.responder import Responder                # noqa: E402
+from src.voice.stt import get_vosk                     # noqa: E402
+from src.voice.tts import tts_service                  # noqa: E402
+
+# --------------------------------------------------------------------------- #
+#  INTENTS - add English, Kannada, Tulu or romanised ("Kanglish") keywords    #
+#  here.  Phrases from every language are searched together, so code-mixed   #
+#  speech such as "CSE HOD ಎಲ್ಲಿದ್ದಾರೆ" works.                              #
+# --------------------------------------------------------------------------- #
+INTENTS = {
+    "greeting": {
+        "en": ["hello", "hi", "hey", "hey mitra", "hello mitra", "good morning", "good afternoon", "good evening",
+               "namaste", "howdy"],
+        "kn": ["ನಮಸ್ಕಾರ", "ನಮಸ್ತೆ", "ಹಲೋ", "ಹಾಯ್", "ಶುಭೋದಯ", "ಶುಭ ಮಧ್ಯಾಹ್ನ", "ಶುಭ ಸಂಜೆ", "namaskara", "namaskar"],
+        "tu": ["ಎಂಚ ಉಲ್ಲರ್", "ಎಂಚ ಉಲ್ಲಾರ್", "ಎಂಚ ಉಲ್ಲೆರ್", "ಕುಶಲ", "ಎಂಚಿನ", "enchina", "yenchina"],
+    },
+    "admissions": {
+        "en": ["admission", "admissions", "how to join", "how can i join", "how to apply", "apply for admission",
+               "want to join", "join the college", "seat", "eligibility", "kcet", "cet", "comedk", "counselling",
+               "counseling", "documents required", "required documents", "admission process", "take admission"],
+        "kn": ["ಪ್ರವೇಶ", "ಅಡ್ಮಿಷನ್", "ದಾಖಲಾತಿ", "ಸೇರಲು", "ಸೇರಬೇಕು", "ಸೀಟು", "ಸೀಟ್", "ಅರ್ಜಿ", "ಸಿಇಟಿ",
+               "ಕಾಮೆಡ್", "ಅರ್ಹತೆ", "ಕೌನ್ಸೆಲಿಂಗ್", "pravesha", "admission bekku"],
+        "tu": ["ಪ್ರವೇಶ", "ಅಡ್ಮಿಷನ್", "ಸೇರ್ಪುಗ", "ಸೇರೊಡು", "ಸೀಟ್", "ಅರ್ಜಿ", "ಸೇರ್‌ವೊಡು"],
+    },
+    "fees": {
+        "en": ["fees", "fee", "fee structure", "how much fee", "tuition fee", "tuition", "cost of course",
+               "what is the fee", "fee details", "how much does it cost", "payment", "charges", "how much to pay"],
+        "kn": ["ಶುಲ್ಕ", "ಫೀಸ್", "ಫೀಸು", "ಎಷ್ಟು ಶುಲ್ಕ", "ಶುಲ್ಕ ಎಷ್ಟು", "ಹಣ ಎಷ್ಟು", "ಖರ್ಚು ಎಷ್ಟು", "ಪಾವತಿ",
+               "ಫೀಸ್ ಎಷ್ಟು", "shulka", "fees eshtu"],
+        "tu": ["ಫೀಸ್", "ಶುಲ್ಕ", "ಫೀಸ್ ಎತ್ತ್", "ಫೀಸ್ ಎಷ್ಟ್", "ಎತ್ತ್ ಫೀಸ್", "ಪಣ ಎತ್ತ್", "ಖರ್ಚು ಎತ್ತ್"],
+    },
+    "departments": {
+        "en": ["departments", "department", "list of departments", "which courses", "what courses", "courses offered",
+               "branches", "engineering branches", "programs offered", "programmes offered", "courses available",
+               "which branches", "streams"],
+        "kn": ["ವಿಭಾಗಗಳು", "ವಿಭಾಗ", "ಕೋರ್ಸ್", "ಕೋರ್ಸ್‌ಗಳು", "ಕೋರ್ಸುಗಳು", "ಶಾಖೆಗಳು", "ಯಾವ ವಿಭಾಗ", "ಬ್ರಾಂಚ್", "ಬ್ರಾಂಚ್‌ಗಳು"],
+        "tu": ["ವಿಭಾಗೊಲು", "ವಿಭಾಗ", "ಕೋರ್ಸ್", "ಕೋರ್ಸ್‌ಲು", "ಬ್ರಾಂಚ್", "ಏತ್ ವಿಭಾಗ", "ಯಾವ ವಿಭಾಗ"],
+    },
+    "hod": {
+        "en": ["hod", "h o d", "head of department", "head of the department", "who is the hod", "hod cabin",
+               "hod office", "department head", "meet the hod", "department chief"],
+        "kn": ["ಎಚ್ಒಡಿ", "ಹೆಚ್ಒಡಿ", "ಎಚ್.ಒ.ಡಿ", "ಹೆಚ್ ಓ ಡಿ", "ಎಚ್ ಒ ಡಿ", "ವಿಭಾಗ ಮುಖ್ಯಸ್ಥ", "ವಿಭಾಗದ ಮುಖ್ಯಸ್ಥ",
+               "ಮುಖ್ಯಸ್ಥರು", "ಮುಖ್ಯಸ್ಥ", "ಎಚ್ಒಡಿ ಯಾರು"],
+        "tu": ["ಎಚ್ಒಡಿ", "ಹೆಚ್ಒಡಿ", "ವಿಭಾಗದ ಮುಖ್ಯಸ್ಥೆರ್", "ಮುಖ್ಯಸ್ಥೆರ್", "ಮುಖ್ಯಸ್ಥೆ", "ಎಚ್ಒಡಿ ಏರ್"],
+    },
+    "location": {
+        "en": ["where is", "where's", "where can i find", "how to reach", "how do i reach", "how do i go to",
+               "how to go to", "show me the way", "show the way", "directions to", "direction", "way to", "find",
+               "take me to", "navigate to", "location of", "route to", "path to", "go to", "wheres", "where"],
+        "kn": ["ಎಲ್ಲಿದೆ", "ಎಲ್ಲಿದ್ದಾರೆ", "ಎಲ್ಲಿ", "ದಾರಿ ಯಾವುದು", "ದಾರಿ ತೋರಿಸಿ", "ದಾರಿ", "ಹೇಗೆ ಹೋಗುವುದು",
+               "ಹೋಗುವುದು ಹೇಗೆ", "ಹೇಗೆ ಹೋಗಬೇಕು", "ಕರೆದುಕೊಂಡು ಹೋಗಿ", "ಹೋಗಬೇಕು", "ಇರುವುದು ಎಲ್ಲಿ", "ellide", "elli"],
+        "tu": ["ಓಲು ಉಂಡು", "ಎಲ್ಲಿ ಉಂಡು", "ಓಲು", "ದಾರಿ ತೋಜಾವ್", "ದಾರಿ ಎಂಚ", "ಪೋಪುಂದು ಎಂಚ", "ಓಲು ಉಲ್ಲೆರ್",
+               "ಪೋಯೊಡು", "ದಾರಿ ತೋಜಾವುಲೆ"],
+    },
+    "timings": {
+        "en": ["timings", "timing", "what time", "opening hours", "working hours", "college hours", "open time",
+               "closing time", "when does it open", "office hours", "time table"],
+        "kn": ["ಸಮಯ", "ಸಮಯ ಎಷ್ಟು", "ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ", "ಕೆಲಸದ ಸಮಯ", "ಕಾಲೇಜು ಸಮಯ", "ಗಂಟೆ ಎಷ್ಟು", "ತೆರೆಯುವ ಸಮಯ"],
+        "tu": ["ಸಮಯ", "ಸಮಯ ಎತ್ತ್", "ಎಪ್ಪ ತೆರೆಪುಂಡು", "ಕೆಲಸದ ಸಮಯ", "ಕಾಲೇಜು ಸಮಯ"],
+    },
+    "placements": {
+        "en": ["placement", "placements", "campus placement", "jobs", "recruitment", "companies visit",
+                "training and placement", "job opportunities", "internship"],
+        "kn": ["ಉದ್ಯೋಗ", "ಪ್ಲೇಸ್‌ಮೆಂಟ್", "ಪ್ಲೇಸ್ಮೆಂಟ್", "ನೌಕರಿ", "ಕಂಪನಿ", "ಇಂಟರ್ನ್‌ಶಿಪ್", "ಕ್ಯಾಂಪಸ್ ಸಂದರ್ಶನ"],
+        "tu": ["ಉದ್ಯೋಗ", "ಪ್ಲೇಸ್‌ಮೆಂಟ್", "ಪ್ಲೇಸ್ಮೆಂಟ್", "ನೌಕರಿ", "ಕಂಪನಿ"],
+    },
+    "scholarship": {
+        "en": ["scholarship", "scholarships", "financial aid", "fee concession", "fee waiver", "stipend", "bursary"],
+        "kn": ["ವಿದ್ಯಾರ್ಥಿವೇತನ", "ಸ್ಕಾಲರ್‌ಶಿಪ್", "ಸ್ಕಾಲರ್ಶಿಪ್", "ಶುಲ್ಕ ವಿನಾಯಿತಿ", "ಧನಸಹಾಯ"],
+        "tu": ["ವಿದ್ಯಾರ್ಥಿವೇತನ", "ಸ್ಕಾಲರ್‌ಶಿಪ್", "ಸ್ಕಾಲರ್ಶಿಪ್", "ಫೀಸ್ ವಿನಾಯಿತಿ"],
+    },
+    "contact": {
+        "en": ["contact", "phone number", "phone", "call", "email", "contact number", "helpline", "reach the college",
+               "talk to someone"],
+        "kn": ["ಸಂಪರ್ಕ", "ಫೋನ್ ನಂಬರ್", "ಫೋನ್", "ದೂರವಾಣಿ", "ಇಮೇಲ್", "ಕರೆ ಮಾಡಲು", "ಮೊಬೈಲ್ ನಂಬರ್"],
+        "tu": ["ಸಂಪರ್ಕ", "ಫೋನ್ ನಂಬರ್", "ಫೋನ್", "ದೂರವಾಣಿ", "ಇಮೇಲ್"],
+    },
+    "transport": {
+        "en": ["bus", "college bus", "bus route", "bus pass", "transport", "bus facility", "bus timing", "bus stop"],
+        "kn": ["ಬಸ್", "ಕಾಲೇಜು ಬಸ್", "ಬಸ್ ಮಾರ್ಗ", "ಸಾರಿಗೆ", "ಬಸ್ ನಿಲ್ದಾಣ", "ಬಸ್ ಪಾಸ್"],
+        "tu": ["ಬಸ್", "ಕಾಲೇಜು ಬಸ್", "ಬಸ್ ಮಾರ್ಗ", "ಸಾರಿಗೆ", "ಬಸ್ ಪಾಸ್"],
+    },
+    "about_college": {
+        "en": ["about the college", "about college", "about smvitm", "tell me about the college", "what is smvitm",
+               "about this college", "college information", "smvit", "smvitm"],
+        "kn": ["ಕಾಲೇಜಿನ ಬಗ್ಗೆ", "ಕಾಲೇಜು ಬಗ್ಗೆ", "ಎಸ್‌ಎಂವಿಐಟಿಎಂ ಬಗ್ಗೆ", "ಕಾಲೇಜು ಮಾಹಿತಿ", "ಈ ಕಾಲೇಜು ಬಗ್ಗೆ"],
+        "tu": ["ಕಾಲೇಜುದ ಬಗ್ಗೆ", "ಕಾಲೇಜು ಬಗ್ಗೆ", "ಎಸ್‌ಎಂವಿಐಟಿಎಂ ಬಗ್ಗೆ", "ಕಾಲೇಜು ಮಾಹಿತಿ"],
+    },
+    "about_mitra": {
+        "en": ["who are you", "what are you", "your name", "what is your name", "who is mitra", "about mitra",
+               "are you a robot", "introduce yourself", "tell me about yourself"],
+        "kn": ["ನೀನು ಯಾರು", "ನೀವು ಯಾರು", "ನಿನ್ನ ಹೆಸರೇನು", "ನಿಮ್ಮ ಹೆಸರೇನು", "ಮಿತ್ರ ಯಾರು", "ಮಿತ್ರನ ಬಗ್ಗೆ", "ಪರಿಚಯ ಮಾಡಿಕೊಳ್ಳಿ"],
+        "tu": ["ಈರ್ ಏರ್", "ನೀನು ಏರ್", "ಈರೆ ಪುದರ್ ಎಂಚ", "ಈರೆನ ಪುದರ್", "ಮಿತ್ರ ಏರ್", "ಮಿತ್ರೆನ ಬಗ್ಗೆ"],
+    },
+    "thanks": {
+        "en": ["thanks", "thank you", "thank you so much", "thanks a lot", "great help", "that helped"],
+        "kn": ["ಧನ್ಯವಾದ", "ಧನ್ಯವಾದಗಳು", "ಥ್ಯಾಂಕ್ಸ್", "ಥ್ಯಾಂಕ್ ಯು", "ಸಹಾಯಕ್ಕೆ ಧನ್ಯವಾದ"],
+        "tu": ["ಧನ್ಯವಾದ", "ಧನ್ಯವಾದೊಲು", "ಥ್ಯಾಂಕ್ಸ್", "ಬಲೆ ಧನ್ಯವಾದ"],
+    },
+    "bye": {
+        "en": ["bye", "goodbye", "good bye", "see you", "see you later", "take care"],
+        "kn": ["ಹೋಗಿ ಬರುತ್ತೇನೆ", "ಬೈ", "ವಿದಾಯ", "ಮತ್ತೆ ಸಿಗೋಣ", "ಹೋಗಿ ಬರ್ತೀನಿ"],
+        "tu": ["ಬರ್ಪೆ", "ಬೈ", "ಬೊಕ್ಕ ಸಿಗುವ", "ಪೋಂಡು ಬರ್ಪೆ"],
+    },
+    "help": {
+        "en": ["help", "help me", "what can you do", "what can i ask", "how does this work", "options"],
+        "kn": ["ಸಹಾಯ", "ಸಹಾಯ ಮಾಡಿ", "ನೀನು ಏನು ಮಾಡಬಹುದು", "ಏನು ಕೇಳಬಹುದು", "ನೀವು ಏನು ಮಾಡಬಲ್ಲಿರಿ"],
+        "tu": ["ಸಹಾಯ", "ಸಹಾಯ ಮಲ್ಪುಲೆ", "ಈರ್ ಎಂಚ ಸಹಾಯ ಮಲ್ಪುವೆರ್", "ಏತ್ ಕೇನೊಲಿ"],
+    },
+}
+
+# --------------------------------------------------------------------------- #
+app = Flask(__name__, static_folder="static", template_folder="templates")
+app.config["JSON_AS_ASCII"] = False
+app.json.ensure_ascii = False
+
+DB_PATH = db_setup.ensure()
+matcher = Matcher(INTENTS, ENTITIES)
+responder = Responder(DB_PATH)
+vosk_service = get_vosk()
+STARTED = time.time()
+
+
+def _db():
+    import sqlite3
+    con = sqlite3.connect(DB_PATH)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+_net_cache = {"t": 0.0, "ok": False}
+
+
+def internet_available() -> bool:
+    """Cheap, cached reachability probe (TCP to a public DNS resolver)."""
+    if time.time() - _net_cache["t"] < 8:
+        return _net_cache["ok"]
+    ok = False
+    try:
+        socket.create_connection(("1.1.1.1", 53), timeout=0.6).close()
+        ok = True
+    except OSError:
+        pass
+    _net_cache.update(t=time.time(), ok=ok)
+    return ok
+
+
+# --------------------------------------------------------------------------- #
+@app.get("/")
+def index():
+    return render_template("index.html")
+
+
+@app.get("/admin")
+def admin():
+    return render_template("admin.html")
+
+
+@app.get("/api/status")
+def status():
+    con = _db()
+    try:
+        counts = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                  for t in ("departments", "locations", "fees", "info", "query_log")}
+        db_ok = True
+    except Exception as exc:  # pragma: no cover
+        counts, db_ok = {"error": str(exc)}, False
+    finally:
+        con.close()
+    return jsonify({
+        "status": "ok" if db_ok else "degraded",
+        "uptime_s": int(time.time() - STARTED),
+        "database": {"ok": db_ok, "path": os.path.relpath(DB_PATH, ROOT), **counts},
+        "nlu": {"engine": "rapidfuzz" if matcher.using_rapidfuzz else "difflib-fallback",
+                "phrases": len(matcher.phrases), "aliases": len(matcher.aliases)},
+        "vosk": vosk_service.status(),
+        "tts": tts_service.status(),
+        "internet": internet_available(),
+    })
+
+
+@app.post("/api/query")
+def query():
+    t0 = time.perf_counter()
+    body = request.get_json(silent=True) or {}
+    text = (body.get("text") or "").strip()
+    lang = body.get("lang") if body.get("lang") in ("en", "kn", "tu") else "en"
+    intent, entity, conf = body.get("intent"), body.get("entity"), 100.0
+    source = "touch" if intent else "voice"
+
+    if not intent:
+        parsed = matcher.parse(text)
+        intent, entity, conf = parsed.intent, parsed.entity, parsed.confidence
+        # Script switch: Kannada-script speech while the UI is English -> answer in Kannada
+        if lang == "en" and has_kannada(text):
+            lang = "kn"
+        if intent is None:
+            intent = "fallback"
+    ans = responder.respond(intent, entity, lang)
+    latency = round((time.perf_counter() - t0) * 1000, 2)
+
+    qid = None
+    try:
+        con = _db()
+        cur = con.execute(
+            "INSERT INTO query_log (text, lang, intent, entity, confidence, latency_ms, source) VALUES (?,?,?,?,?,?,?)",
+            (text or f"[{intent}]", lang, ans["intent"] if intent != "fallback" else "fallback", entity,
+             conf, latency, source))
+        qid = cur.lastrowid
+        con.commit()
+        con.close()
+    except Exception:
+        pass
+
+    ans.update({"query_id": qid, "confidence": round(conf, 1), "latency_ms": latency, "heard": text})
+    return jsonify(ans)
+
+
+@app.post("/api/tts")
+def tts():
+    body = request.get_json(silent=True) or {}
+    text, lang = (body.get("text") or "").strip(), body.get("lang", "en")
+    if not text:
+        return jsonify({"error": "empty text"}), 400
+    try:
+        data, mime, engine = tts_service.synthesize(text, lang)
+    except Exception as exc:
+        # 503 tells the browser to switch to its built-in offline voice
+        return jsonify({"fallback": "browser", "reason": str(exc)[:300]}), 503
+    resp = Response(data, mimetype=mime)
+    resp.headers["X-TTS-Engine"] = engine
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.post("/api/stt")
+def stt():
+    lang = request.args.get("lang", "en")
+    wav = request.get_data()
+    with open(os.path.join(ROOT, "test_recording.wav"), "wb") as f:
+        f.write(wav)
+    print("Audio saved:", len(wav), "bytes")
+    if not wav:
+        return jsonify({"error": "no audio"}), 400
+    try:
+        text = vosk_service.transcribe(wav, lang)
+    except Exception as exc:
+        return jsonify({"error": str(exc), "available": vosk_service.loaded}), 503
+    return jsonify({"text": text, "engine": "vosk"})
+
+
+@app.get("/api/map")
+def map_data():
+    return jsonify(responder.map_data())
+
+
+@app.get("/api/route")
+def route():
+    r = responder.route(request.args.get("to", ""), request.args.get("lang", "en"))
+    return (jsonify(r), 200) if r else (jsonify({"error": "unknown location"}), 404)
+
+
+@app.post("/api/feedback")
+def feedback():
+    body = request.get_json(silent=True) or {}
+    try:
+        rating = int(body.get("rating"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "rating 1-5 required"}), 400
+    if not 1 <= rating <= 5:
+        return jsonify({"error": "rating 1-5 required"}), 400
+    con = _db()
+    con.execute("INSERT INTO feedback (query_id, rating) VALUES (?,?)", (body.get("query_id"), rating))
+    con.commit()
+    con.close()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/admin/stats")
+def admin_stats():
+    con = _db()
+    q = lambda sql, *a: [dict(r) for r in con.execute(sql, a)]
+    out = {
+        "total": con.execute("SELECT COUNT(*) FROM query_log").fetchone()[0],
+        "avg_latency_ms": con.execute("SELECT ROUND(AVG(latency_ms),2) FROM query_log").fetchone()[0],
+        "max_latency_ms": con.execute("SELECT ROUND(MAX(latency_ms),2) FROM query_log").fetchone()[0],
+        "fallbacks": con.execute("SELECT COUNT(*) FROM query_log WHERE intent='fallback'").fetchone()[0],
+        "avg_rating": con.execute("SELECT ROUND(AVG(rating),2) FROM feedback").fetchone()[0],
+        "ratings": con.execute("SELECT COUNT(*) FROM feedback").fetchone()[0],
+        "by_lang": q("SELECT lang AS k, COUNT(*) AS n FROM query_log GROUP BY lang ORDER BY n DESC"),
+        "by_intent": q("SELECT intent AS k, COUNT(*) AS n FROM query_log GROUP BY intent ORDER BY n DESC LIMIT 12"),
+        "by_source": q("SELECT source AS k, COUNT(*) AS n FROM query_log GROUP BY source"),
+        "recent": q("SELECT id, ts, text, lang, intent, entity, confidence, latency_ms, source "
+                    "FROM query_log ORDER BY id DESC LIMIT 25"),
+    }
+    con.close()
+    return jsonify(out)
+
+
+@app.after_request
+def no_cache_static(resp):
+    # kiosks should always pick up edited CSS/JS after a restart
+    if request.path.startswith("/static/") or request.path == "/":
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    print("=" * 62)
+    print("  CampusVoice Kiosk  -  SMVITM")
+    print(f"  Open  http://localhost:{port}   (admin: /admin, health: /api/status)")
+    print(f"  NLU engine : {'RapidFuzz' if matcher.using_rapidfuzz else 'difflib fallback (pip install rapidfuzz)'}")
+    print(f"  Vosk       : {'loaded' if vosk_service.loaded else 'not loaded (optional)'}")
+    print(f"  TTS cache  : {tts_service.status()['cache_files']} pre-generated audio files")
+    print("=" * 62)
+    app.run(host="0.0.0.0", port=port, debug=False, threaded=True)
