@@ -24,7 +24,7 @@ import os
 import sqlite3
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 DB_PATH = os.path.join(ROOT, "data", "campusvoice.db")
 
 # --------------------------------------------------------------------------- #
@@ -34,22 +34,27 @@ DB_PATH = os.path.join(ROOT, "data", "campusvoice.db")
 # --------------------------------------------------------------------------- #
 DEPARTMENTS = [
     # code, programme, name_en, name_kn, name_tu, hod_name
+
     ("cse", "B.E.", "Computer Science and Engineering",
      "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್",
-     "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಬೊಕ್ಕ ಎಂಜಿನಿಯರಿಂಗ್", ""),
-    ("ise", "B.E.", "Information Science and Engineering",
-     "ಇನ್ಫರ್ಮೇಶನ್ ಸೈನ್ಸ್ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್",
-     "ಇನ್ಫರ್ಮೇಶನ್ ಸೈನ್ಸ್ ಬೊಕ್ಕ ಎಂಜಿನಿಯರಿಂಗ್", ""),
+     "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಬೊಕ್ಕ ಎಂಜಿನಿಯರಿಂಗ್", "Dr. Sadananda L"),
+
+
     ("ece", "B.E.", "Electronics and Communication Engineering",
      "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಮತ್ತು ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್",
-     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಬೊಕ್ಕ ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್", ""),
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಬೊಕ್ಕ ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್", "Dr. Arun Upadhyaya"),
+
     ("mech", "B.E.", "Mechanical Engineering",
-     "ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್", "ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್", ""),
+     "ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್",
+     "ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್", "Mr. Aditya Kudva S (In-charge HOD)"),
+
     ("civil", "B.E.", "Civil Engineering",
-     "ಸಿವಿಲ್ ಎಂಜಿನಿಯರಿಂಗ್", "ಸಿವಿಲ್ ಎಂಜಿನಿಯರಿಂಗ್", ""),
+     "ಸಿವಿಲ್ ಎಂಜಿನಿಯರಿಂಗ್",
+     "ಸಿವಿಲ್ ಎಂಜಿನಿಯರಿಂಗ್", ""),
+
     ("mba", "MBA", "Master of Business Administration (MBA)",
      "ಮಾಸ್ಟರ್ ಆಫ್ ಬಿಸಿನೆಸ್ ಅಡ್ಮಿನಿಸ್ಟ್ರೇಶನ್ (ಎಂಬಿಎ)",
-     "ಮಾಸ್ಟರ್ ಆಫ್ ಬಿಸಿನೆಸ್ ಅಡ್ಮಿನಿಸ್ಟ್ರೇಶನ್ (ಎಂಬಿಎ)", ""),
+     "ಮಾಸ್ಟರ್ ಆಫ್ ಬಿಸಿನೆಸ್ ಅಡ್ಮಿನಿಸ್ಟ್ರೇಶನ್ (ಎಂಬಿಎ)", "Dr. Mahesh Vanjeri"),
 ]
 
 # --------------------------------------------------------------------------- #
@@ -197,106 +202,143 @@ INFO = {
 #  Replace x/y/w/h with coordinates traced from the real SMVITM blueprint.    #
 #  door_node must exist in MAP_NODES.                                         #
 # --------------------------------------------------------------------------- #
+
 LOCATIONS = [
-    # id, kind, name_en, name_kn, name_tu, x, y, w, h, door_node, where_en, where_kn, where_tu
+    # id, kind, name_en, name_kn, name_tu, x, y, w, h,
+    # door_node, where_en, where_kn, where_tu
+
     ("entrance", "gate", "Main Entrance", "ಮುಖ್ಯ ದ್ವಾರ", "ಮುಖ್ಯ ಬಾಗಿಲ್",
-     440, 560, 120, 40, "E",
-     "right here at the main gate", "ಇಲ್ಲೇ ಮುಖ್ಯ ದ್ವಾರದಲ್ಲಿದೆ", "ಇಂಚೆನೆ ಮುಖ್ಯ ಬಾಗಿಲ್‌ಡ್ ಉಂಡು"),
-    ("admin", "admin", "Administrative Block", "ಆಡಳಿತ ಕಟ್ಟಡ", "ಆಡಳಿತ ಕಟ್ಟಡ",
-     420, 50, 160, 120, "d_admin",
-     "straight ahead from the main gate, at the end of the main avenue",
-     "ಮುಖ್ಯ ದ್ವಾರದಿಂದ ನೇರವಾಗಿ, ಮುಖ್ಯ ರಸ್ತೆಯ ಕೊನೆಯಲ್ಲಿದೆ",
-     "ಮುಖ್ಯ ಬಾಗಿಲ್‌ಡ್ದ್ ನೇರೊ, ಮುಖ್ಯ ರಸ್ತೆದ ಕೊನೆಟ್ ಉಂಡು"),
-    ("cse", "academic", "CSE Block", "ಸಿಎಸ್ಇ ಬ್ಲಾಕ್", "ಸಿಎಸ್ಇ ಬ್ಲಾಕ್",
-     60, 60, 170, 110, "d_cse",
-     "in the first row of academic blocks, on the far left beyond the Administrative Block",
-     "ಶೈಕ್ಷಣಿಕ ಕಟ್ಟಡಗಳ ಮೊದಲ ಸಾಲಿನಲ್ಲಿ, ಎಡ ತುದಿಯಲ್ಲಿದೆ",
-     "ಶೈಕ್ಷಣಿಕ ಕಟ್ಟಡೊಲೆ ಮದಲ್ನೆ ಸಾಲ್‌ಡ್, ಎಡ ತುದಿಟ್ ಉಂಡು"),
-    ("ise", "academic", "ISE Block", "ಐಎಸ್ಇ ಬ್ಲಾಕ್", "ಐಎಸ್ಇ ಬ್ಲಾಕ್",
-     245, 60, 150, 110, "d_ise",
-     "next to the Administrative Block, on its left side",
-     "ಆಡಳಿತ ಕಟ್ಟಡದ ಪಕ್ಕದಲ್ಲಿ, ಎಡಭಾಗದಲ್ಲಿದೆ",
-     "ಆಡಳಿತ ಕಟ್ಟಡದ ಪಕ್ಕೊಡು, ಎಡ ಭಾಗೊಡು ಉಂಡು"),
-    ("ece", "academic", "ECE Block", "ಇಸಿಇ ಬ್ಲಾಕ್", "ಇಸಿಇ ಬ್ಲಾಕ್",
-     605, 60, 150, 110, "d_ece",
-     "next to the Administrative Block, on its right side",
-     "ಆಡಳಿತ ಕಟ್ಟಡದ ಪಕ್ಕದಲ್ಲಿ, ಬಲಭಾಗದಲ್ಲಿದೆ",
-     "ಆಡಳಿತ ಕಟ್ಟಡದ ಪಕ್ಕೊಡು, ಬಲ ಭಾಗೊಡು ಉಂಡು"),
-    ("mech", "academic", "Mechanical Block", "ಮೆಕ್ಯಾನಿಕಲ್ ಬ್ಲಾಕ್", "ಮೆಕ್ಯಾನಿಕಲ್ ಬ್ಲಾಕ್",
-     770, 60, 170, 110, "d_mech",
-     "on the far right of the first row of academic blocks",
-     "ಶೈಕ್ಷಣಿಕ ಕಟ್ಟಡಗಳ ಮೊದಲ ಸಾಲಿನ ಬಲ ತುದಿಯಲ್ಲಿದೆ",
-     "ಶೈಕ್ಷಣಿಕ ಕಟ್ಟಡೊಲೆ ಮದಲ್ನೆ ಸಾಲ್‌ದ ಬಲ ತುದಿಟ್ ಉಂಡು"),
-    ("civil", "academic", "Civil Block", "ಸಿವಿಲ್ ಬ್ಲಾಕ್", "ಸಿವಿಲ್ ಬ್ಲಾಕ್",
-     60, 235, 150, 110, "d_civil",
-     "in the second row on the left, just before the library",
-     "ಎರಡನೇ ಸಾಲಿನಲ್ಲಿ ಎಡಭಾಗದಲ್ಲಿ, ಗ್ರಂಥಾಲಯದ ಮೊದಲು ಇದೆ",
-     "ರಡ್ಡನೆ ಸಾಲ್‌ಡ್ ಎಡಭಾಗೊಡು, ಗ್ರಂಥಾಲಯದ ಮದಲ್ ಉಂಡು"),
-    ("library", "facility", "Central Library", "ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ", "ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ",
-     225, 235, 180, 110, "d_library",
-     "on your left, just after the first crossing from the main gate",
-     "ಮುಖ್ಯ ದ್ವಾರದಿಂದ ಮೊದಲ ಛೇದನದ ನಂತರ ನಿಮ್ಮ ಎಡಭಾಗದಲ್ಲಿದೆ",
-     "ಮುಖ್ಯ ಬಾಗಿಲ್‌ಡ್ದ್ ಮದಲ್ನೆ ಛೇದನದ ಬೊಕ್ಕ ಎಡ ಭಾಗೊಡು ಉಂಡು"),
-    ("mba", "academic", "MBA Block", "ಎಂಬಿಎ ಬ್ಲಾಕ್", "ಎಂಬಿಎ ಬ್ಲಾಕ್",
-     595, 235, 150, 110, "d_mba",
-     "on your right, in the second row, opposite the library",
-     "ಎರಡನೇ ಸಾಲಿನಲ್ಲಿ ಬಲಭಾಗದಲ್ಲಿ, ಗ್ರಂಥಾಲಯದ ಎದುರು ಇದೆ",
-     "ರಡ್ಡನೆ ಸಾಲ್‌ಡ್ ಬಲಭಾಗೊಡು, ಗ್ರಂಥಾಲಯದ ಎದುರು ಉಂಡು"),
-    ("auditorium", "facility", "Auditorium", "ಸಭಾಂಗಣ", "ಸಭಾಂಗಣ",
-     760, 235, 180, 110, "d_aud",
-     "on the right side, behind the MBA block",
-     "ಬಲಭಾಗದಲ್ಲಿ, ಎಂಬಿಎ ಬ್ಲಾಕ್‌ನ ಹಿಂದೆ ಇದೆ",
-     "ಬಲಭಾಗೊಡು, ಎಂಬಿಎ ಬ್ಲಾಕ್‌ದ ಬೊಕ್ಕೊಡು ಉಂಡು"),
-    ("sports", "sports", "Sports Ground", "ಕ್ರೀಡಾಂಗಣ", "ಕ್ರೀಡಾಂಗಣ",
-     60, 420, 190, 130, "d_sports",
-     "on the left side of the campus, near the entrance",
-     "ಕ್ಯಾಂಪಸ್‌ನ ಎಡಭಾಗದಲ್ಲಿ, ದ್ವಾರದ ಹತ್ತಿರ ಇದೆ",
-     "ಕ್ಯಾಂಪಸ್‌ದ ಎಡಭಾಗೊಡು, ಬಾಗಿಲ್‌ದ ಹತ್ತರ ಉಂಡು"),
-    ("canteen", "facility", "Canteen", "ಕ್ಯಾಂಟೀನ್", "ಕ್ಯಾಂಟೀನ್",
-     270, 425, 150, 95, "d_canteen",
-     "on your left, a short walk from the main gate",
-     "ಮುಖ್ಯ ದ್ವಾರದಿಂದ ಸ್ವಲ್ಪ ದೂರದಲ್ಲಿ ನಿಮ್ಮ ಎಡಭಾಗದಲ್ಲಿದೆ",
-     "ಮುಖ್ಯ ಬಾಗಿಲ್‌ಡ್ದ್ ಒಂಜಿ ಕಮ್ಮಿ ದೂರೊಡು ಎಡಭಾಗೊಡು ಉಂಡು"),
-    ("parking", "facility", "Visitor Parking", "ಸಂದರ್ಶಕರ ನಿಲುಗಡೆ", "ಪಾರ್ಕಿಂಗ್",
-     590, 425, 160, 95, "d_parking",
-     "on your right, near the main gate",
-     "ಮುಖ್ಯ ದ್ವಾರದ ಬಳಿ ನಿಮ್ಮ ಬಲಭಾಗದಲ್ಲಿದೆ",
-     "ಮುಖ್ಯ ಬಾಗಿಲ್‌ದ ಹತ್ತರ ಬಲಭಾಗೊಡು ಉಂಡು"),
-    ("hostel", "residence", "Hostels", "ಹಾಸ್ಟೆಲ್", "ಹಾಸ್ಟೆಲ್",
-     785, 420, 155, 130, "d_hostel",
-     "at the far right of the campus, behind the parking area",
-     "ಕ್ಯಾಂಪಸ್‌ನ ಬಲ ತುದಿಯಲ್ಲಿ, ಪಾರ್ಕಿಂಗ್ ಹಿಂದೆ ಇದೆ",
-     "ಕ್ಯಾಂಪಸ್‌ದ ಬಲ ತುದಿಟ್, ಪಾರ್ಕಿಂಗ್‌ದ ಬೊಕ್ಕೊಡು ಉಂಡು"),
+     440, 565, 120, 35, "E",
+     "at the main entrance of the campus",
+     "ಕ್ಯಾಂಪಸ್‌ನ ಮುಖ್ಯ ದ್ವಾರದಲ್ಲಿ",
+     "ಕ್ಯಾಂಪಸ್‌ದ ಮುಖ್ಯ ಬಾಗಿಲ್‌ಡ್"),
+
+    ("admin", "admin", "A - Admin Block", "ಆಡಳಿತ ಕಟ್ಟಡ", "ಆಡಳಿತ ಕಟ್ಟಡ",
+     380, 220, 240, 130, "d_admin",
+     "The ground floor has the Principal, Vice-Principal, Dean offices, seminar hall and meeting rooms. The first floor has first-year CSE, AI and ML, and AI and DS classrooms. The second floor has the CSE department and HOD office. The third floor has the AI and ML department and HOD office. The basement has the AI and DS department.",
+     "ನೆಲ ಮಹಡಿಯಲ್ಲಿ ಪ್ರಾಂಶುಪಾಲರು, ಉಪಪ್ರಾಂಶುಪಾಲರು, ಡೀನ್ ಕಚೇರಿಗಳು, ಸೆಮಿನಾರ್ ಹಾಲ್ ಮತ್ತು ಸಭಾ ಕೊಠಡಿಗಳಿವೆ.",
+     "ನೆಲ ಮಹಡಿಡ್ ಪ್ರಾಂಶುಪಾಲೆರ್, ಉಪ ಪ್ರಾಂಶುಪಾಲೆರ್, ಡೀನ್ ಕಚೇರಿ, ಸೆಮಿನಾರ್ ಹಾಲ್ ಬೊಕ್ಕ ಸಭಾ ಕೊಠಡಿಲು ಉಂಡು."),
+
+    ("ece", "academic", "E - ECE Building", "ಇಸಿಇ ಕಟ್ಟಡ", "ಇಸಿಇ ಕಟ್ಟಡ",
+     100, 250, 160, 110, "d_ece",
+     "in the Electronics and Communication Engineering building",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಮತ್ತು ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್ ಕಟ್ಟಡದಲ್ಲಿ",
+     "ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಬೊಕ್ಕ ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್ ಕಟ್ಟಡೊಡು"),
+
+    ("mech", "academic", "M - Mechanical Building", "ಮೆಕ್ಯಾನಿಕಲ್ ಕಟ್ಟಡ", "ಮೆಕ್ಯಾನಿಕಲ್ ಕಟ್ಟಡ",
+     280, 65, 160, 100, "d_mech",
+     "in the Mechanical Engineering building",
+     "ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್ ಕಟ್ಟಡದಲ್ಲಿ",
+     "ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್ ಕಟ್ಟಡೊಡು"),
+
+    ("nursing", "academic", "N - Nirmaya Nursing", "ನಿರ್ಮಯ ನರ್ಸಿಂಗ್", "ನಿರ್ಮಯ ನರ್ಸಿಂಗ್",
+     490, 55, 160, 100, "d_nursing",
+     "in the Nirmaya Nursing building",
+     "ನಿರ್ಮಯ ನರ್ಸಿಂಗ್ ಕಟ್ಟಡದಲ್ಲಿ",
+     "ನಿರ್ಮಯ ನರ್ಸಿಂಗ್ ಕಟ್ಟಡೊಡು"),
+
+    ("labs", "facility", "L - Labs and Workshop", "ಪ್ರಯೋಗಾಲಯ ಮತ್ತು ಕಾರ್ಯಾಗಾರ", "ಲ್ಯಾಬ್ ಬೊಕ್ಕ ವರ್ಕ್‌ಶಾಪ್",
+     710, 100, 180, 110, "d_labs",
+     "in the laboratories and workshop building",
+     "ಪ್ರಯೋಗಾಲಯ ಮತ್ತು ಕಾರ್ಯಾಗಾರ ಕಟ್ಟಡದಲ್ಲಿ",
+     "ಲ್ಯಾಬ್ ಬೊಕ್ಕ ವರ್ಕ್‌ಶಾಪ್ ಕಟ್ಟಡೊಡು"),
+
+    ("library", "facility", "L&M - Library and MBA Block", "ಗ್ರಂಥಾಲಯ ಮತ್ತು ಎಂಬಿಎ ಕಟ್ಟಡ", "ಲೈಬ್ರರಿ ಬೊಕ್ಕ ಎಂಬಿಎ ಕಟ್ಟಡ",
+     700, 260, 230, 130, "d_library",
+     "The ground floor contains the library. The basement contains the MBA block.",
+     "ನೆಲ ಮಹಡಿಯಲ್ಲಿ ಗ್ರಂಥಾಲಯ ಮತ್ತು ನೆಲಮಾಳಿಗೆಯಲ್ಲಿ ಎಂಬಿಎ ವಿಭಾಗವಿದೆ.",
+     "ನೆಲ ಮಹಡಿಡ್ ಲೈಬ್ರರಿ ಬೊಕ್ಕ ನೆಲಮಾಳಿಗೆಡ್ ಎಂಬಿಎ ವಿಭಾಗ ಉಂಡು."),
+
+    ("canteen", "facility", "C - Canteen", "ಕ್ಯಾಂಟೀನ್", "ಕ್ಯಾಂಟೀನ್",
+     750, 450, 150, 85, "d_canteen",
+     "in the campus canteen",
+     "ಕ್ಯಾಂಪಸ್ ಕ್ಯಾಂಟೀನ್‌ನಲ್ಲಿ",
+     "ಕ್ಯಾಂಪಸ್ ಕ್ಯಾಂಟೀನ್‌ಡ್"),
+
+    ("temple", "facility", "T - Temple", "ದೇವಸ್ಥಾನ", "ದೇವಸ್ಥಾನ",
+     320, 455, 100, 75, "d_temple",
+     "near the campus temple",
+     "ಕ್ಯಾಂಪಸ್ ದೇವಸ್ಥಾನದ ಬಳಿ",
+     "ಕ್ಯಾಂಪಸ್ ದೇವಸ್ಥಾನದ ಹತ್ತರ"),
 ]
 
 # Walkway graph used for route finding (same coordinate system as the map).
+
 MAP_NODES = [
+    # Main entrance and central walkway
     ("E", 500, 585),
-    ("j_low", 500, 380), ("j_up", 500, 200),
-    # lower walkway (y=380)
-    ("w_civil", 100, 380), ("w_sports", 180, 380), ("w_lib", 290, 380), ("w_canteen", 370, 380),
-    ("w_mba", 640, 380), ("w_parking", 720, 380), ("w_aud", 830, 380), ("w_hostel", 900, 380),
-    # upper walkway (y=200)
-    ("u_cse", 140, 200), ("u_ise", 310, 200), ("u_ece", 690, 200), ("u_mech", 860, 200),
-    # doors
-    ("d_admin", 500, 170), ("d_cse", 140, 170), ("d_ise", 310, 170), ("d_ece", 690, 170), ("d_mech", 860, 170),
-    ("d_civil", 100, 345), ("d_library", 290, 345), ("d_mba", 640, 345), ("d_aud", 830, 345),
-    ("d_sports", 180, 420), ("d_canteen", 370, 425), ("d_parking", 720, 425), ("d_hostel", 900, 420),
+    ("j_gate", 500, 500),
+    ("j_center", 500, 390),
+
+    # Building entrance nodes
+    ("d_admin", 500, 350),
+    ("w_ece", 180, 390),
+    ("d_ece", 180, 310),
+
+    ("w_mech", 360, 200),
+    ("d_mech", 360, 165),
+
+    ("w_nursing", 570, 190),
+    ("d_nursing", 570, 155),
+
+    ("w_labs", 790, 220),
+    ("d_labs", 790, 210),
+
+    ("w_library", 790, 410),
+    ("d_library", 790, 390),
+
+    ("w_canteen", 820, 500),
+    ("d_canteen", 820, 475),
+
+    ("w_temple", 370, 500),
+    ("d_temple", 370, 490),
 ]
+
 MAP_EDGES = [
-    ("E", "j_low"), ("j_low", "j_up"), ("j_up", "d_admin"),
-    ("w_civil", "w_sports"), ("w_sports", "w_lib"), ("w_lib", "w_canteen"), ("w_canteen", "j_low"),
-    ("j_low", "w_mba"), ("w_mba", "w_parking"), ("w_parking", "w_aud"), ("w_aud", "w_hostel"),
-    ("u_cse", "u_ise"), ("u_ise", "j_up"), ("j_up", "u_ece"), ("u_ece", "u_mech"),
-    ("u_cse", "d_cse"), ("u_ise", "d_ise"), ("u_ece", "d_ece"), ("u_mech", "d_mech"),
-    ("w_civil", "d_civil"), ("w_lib", "d_library"), ("w_mba", "d_mba"), ("w_aud", "d_aud"),
-    ("w_sports", "d_sports"), ("w_canteen", "d_canteen"), ("w_parking", "d_parking"), ("w_hostel", "d_hostel"),
+    # Entrance to central campus
+    ("E", "j_gate"),
+    ("j_gate", "j_center"),
+    ("j_center", "d_admin"),
+
+    # ECE building
+    ("j_center", "w_ece"),
+    ("w_ece", "d_ece"),
+
+    # Mechanical building
+    ("j_center", "w_mech"),
+    ("w_mech", "d_mech"),
+
+    # Nirmaya Nursing
+    ("j_center", "w_nursing"),
+    ("w_nursing", "d_nursing"),
+
+    # Labs and Workshop
+    ("j_center", "w_labs"),
+    ("w_labs", "d_labs"),
+
+    # Library and MBA
+    ("j_center", "w_library"),
+    ("w_library", "d_library"),
+
+    # Canteen
+    ("j_gate", "w_canteen"),
+    ("w_canteen", "d_canteen"),
+
+    # Temple
+    ("j_gate", "w_temple"),
+    ("w_temple", "d_temple"),
 ]
+
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
-DROP TABLE IF EXISTS departments;  DROP TABLE IF EXISTS fees;      DROP TABLE IF EXISTS info;
-DROP TABLE IF EXISTS locations;    DROP TABLE IF EXISTS map_nodes; DROP TABLE IF EXISTS map_edges;
+
+DROP TABLE IF EXISTS departments;
+DROP TABLE IF EXISTS fees;
+DROP TABLE IF EXISTS info;
+DROP TABLE IF EXISTS map_edges;
+DROP TABLE IF EXISTS locations;
+DROP TABLE IF EXISTS map_nodes;
 
 CREATE TABLE map_nodes (id TEXT PRIMARY KEY, x REAL NOT NULL, y REAL NOT NULL);
 CREATE TABLE map_edges (a TEXT NOT NULL REFERENCES map_nodes(id), b TEXT NOT NULL REFERENCES map_nodes(id),
@@ -329,31 +371,61 @@ CREATE TABLE IF NOT EXISTS feedback (
 """
 
 
+
 def build(db_path: str = DB_PATH, verbose: bool = True) -> str:
     os.makedirs(os.path.dirname(db_path), exist_ok=True)
     con = sqlite3.connect(db_path)
     try:
         con.executescript(SCHEMA)
+
         con.executemany("INSERT INTO map_nodes VALUES (?,?,?)", MAP_NODES)
         con.executemany("INSERT INTO map_edges VALUES (?,?)", MAP_EDGES)
-        con.executemany("INSERT INTO locations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", LOCATIONS)
+        con.executemany(
+            "INSERT INTO locations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            LOCATIONS
+        )
+
+        building_map = {
+            "cse": "admin",
+            "ise": "admin",
+            "ece": "ece",
+            "mech": "mech",
+            "civil": "admin",
+            "mba": "library",
+        }
+
         con.executemany(
             "INSERT INTO departments (code, programme, name_en, name_kn, name_tu, hod_name, location_id) "
             "VALUES (?,?,?,?,?,?,?)",
-            [(c, p, en, kn, tu, hod, c) for (c, p, en, kn, tu, hod) in DEPARTMENTS])
+            [
+                (c, p, en, kn, tu, hod, building_map.get(c, "admin"))
+                for (c, p, en, kn, tu, hod) in DEPARTMENTS
+            ]
+        )
+
         con.executemany("INSERT INTO fees VALUES (?,?,?,?,?,?,?)", FEES)
-        con.executemany("INSERT INTO info VALUES (?,?,?)",
-                        [(k, lang, txt) for k, langs in INFO.items() for lang, txt in langs.items()])
+
+        con.executemany(
+            "INSERT INTO info VALUES (?,?,?)",
+            [(k, lang, txt) for k, langs in INFO.items() for lang, txt in langs.items()]
+        )
+
         con.commit()
+
         if verbose:
             n = lambda t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
             print(f"[OK] Database ready: {db_path}")
-            print(f"     {n('departments')} departments, {n('locations')} locations, "
-                  f"{n('fees')} fee rows, {n('info')} info strings, "
-                  f"{n('map_nodes')} map nodes / {n('map_edges')} edges")
+            print(
+                f"     {n('departments')} departments, {n('locations')} locations, "
+                f"{n('fees')} fee rows, {n('info')} info strings, "
+                f"{n('map_nodes')} map nodes / {n('map_edges')} edges"
+            )
+
     finally:
         con.close()
+
     return db_path
+
 
 
 def ensure(db_path: str = DB_PATH) -> str:

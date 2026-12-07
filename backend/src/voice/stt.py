@@ -10,7 +10,7 @@ import threading
 import wave
 
 ROOT = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..")
+    os.path.join(os.path.dirname(__file__), "..","..", "..")
 )
 MODEL_DIR = os.path.join(ROOT, "data", "vosk_models")
 

@@ -21,11 +21,13 @@ import os
 import socket
 import sys
 import time
-
+import webbrowser
+from threading import Timer
 from flask import Flask, Response, jsonify, render_template, request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+PROJECT_ROOT = os.path.dirname(ROOT)
 
 from src.database import db_setup                      # noqa: E402
 from src.nlu.entities import ENTITIES                  # noqa: E402
@@ -142,7 +144,12 @@ INTENTS = {
 }
 
 # --------------------------------------------------------------------------- #
-app = Flask(__name__, static_folder="static", template_folder="templates")
+app = Flask(
+    __name__,
+    template_folder=os.path.join(PROJECT_ROOT, "frontend", "templates"),
+    static_folder=os.path.join(PROJECT_ROOT, "frontend", "static"),
+    static_url_path="/static"
+)
 app.config["JSON_AS_ASCII"] = False
 app.json.ensure_ascii = False
 
@@ -269,7 +276,9 @@ def tts():
 def stt():
     lang = request.args.get("lang", "en")
     wav = request.get_data()
-    with open(os.path.join(ROOT, "test_recording.wav"), "wb") as f:
+    audio_dir = os.path.join(PROJECT_ROOT, "data", "audio_cache")
+    os.makedirs(audio_dir, exist_ok=True)
+    with open(os.path.join(audio_dir, "test_recording.wav"), "wb") as f:
         f.write(wav)
     print("Audio saved:", len(wav), "bytes")
     if not wav:
@@ -337,6 +346,7 @@ def no_cache_static(resp):
     return resp
 
 
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     print("=" * 62)
@@ -346,4 +356,8 @@ if __name__ == "__main__":
     print(f"  Vosk       : {'loaded' if vosk_service.loaded else 'not loaded (optional)'}")
     print(f"  TTS cache  : {tts_service.status()['cache_files']} pre-generated audio files")
     print("=" * 62)
+
+    Timer(1.5, lambda: webbrowser.open(f"http://127.0.0.1:{port}")).start()
+
     app.run(host="0.0.0.0", port=port, debug=False, threaded=True)
+

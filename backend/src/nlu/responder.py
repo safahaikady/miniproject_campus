@@ -16,6 +16,15 @@ LANGS = ("en", "kn", "tu")
 METERS_PER_UNIT = 0.35       # map units -> metres (campus ~350 m wide)
 WALK_SPEED = 1.2             # m/s
 
+# Department locations inside the Admin Block.
+DEPARTMENT_FLOORS = {
+    "cse": "2nd Floor",
+    "aiml": "3rd Floor",
+    "ai_ml": "3rd Floor",
+    "aids": "Basement",
+    "ai_ds": "Basement",
+}
+
 
 def _l(row, field: str, lang: str) -> str:
     try:
@@ -310,6 +319,9 @@ class Responder:
                                 blocks=[{"type": "chips", "items": self._dept_chips(con, lang, "hod")}])
             loc = self._loc(con, dep["location_id"])
             loc_name = _l(loc, "name", lang)
+            floor = DEPARTMENT_FLOORS.get(dep["code"].lower())
+            if floor:
+                loc_name = f"{loc_name}, {floor}"
             if dep["hod_name"]:
                 speech = t["hod_named"].format(name=_l(dep, "name", lang), hod=dep["hod_name"], loc=loc_name)
             else:
@@ -335,6 +347,9 @@ class Responder:
                 dep = con.execute("SELECT * FROM departments WHERE code=?", (entity,)).fetchone()
                 loc = self._loc(con, dep["location_id"])
                 loc_name = _l(loc, "name", lang)
+                floor = DEPARTMENT_FLOORS.get(dep["code"].lower())
+                if floor:
+                    loc_name = f"{loc_name}, {floor}"
                 speech = t["dept_info"].format(name=_l(dep, "name", lang), prog=t["dept_prog"][dep["programme"]],
                                                loc=loc_name)
                 kv = [{"k": t["k_programme"], "v": t["dept_prog"][dep["programme"]]},
@@ -342,7 +357,7 @@ class Responder:
                       {"k": t["k_location"], "v": loc_name}]
                 return self._mk("entity_info", entity, lang, _l(dep, "name", lang), speech,
                                 blocks=[{"type": "kv", "rows": kv}],
-                                map_=self._route(con, entity, lang),
+                                map_=self._route(con, dep["location_id"], lang),
                                 suggestions=[{"label": CHIP[lang]["hod"], "intent": "hod", "entity": entity}] +
                                 self._chips(lang, "fees", "admissions"))
             if entity in FACILITY_IDS:
