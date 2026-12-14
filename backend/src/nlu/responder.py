@@ -332,6 +332,81 @@ class Responder:
             return self._mk("hod", entity, lang, titles["hod"], speech, blocks=[{"type": "kv", "rows": kv}],
                             map_=self._route(con, dep["location_id"], lang),
                             suggestions=self._chips(lang, "departments", "fees"))
+                # ---- faculty members --------------------------------------------------------
+        if intent == "faculty":
+
+            faculty_departments = {
+                "cse": "Computer Science and Engineering",
+                "ece": "Electronics and Communication Engineering",
+                "aiml": "Artificial Intelligence and Machine Learning",
+                "aids": "Artificial Intelligence and Data Science",
+                "mba": "Master of Business Administration (MBA)"
+            }
+
+            # Ask the user to select a department if none was identified.
+            if not entity:
+                faculty_chips = [
+                    {"label": "CSE", "intent": "faculty", "entity": "cse"},
+                    {"label": "ECE", "intent": "faculty", "entity": "ece"},
+                    {"label": "AI & ML", "intent": "faculty", "entity": "aiml"},
+                    {"label": "AI & DS", "intent": "faculty", "entity": "aids"},
+                    {"label": "MBA", "intent": "faculty", "entity": "mba"}
+                ]
+
+                return self._mk(
+                    "faculty", None, lang,
+                    "Faculty Members",
+                    "Which department's faculty members would you like to know about?",
+                    blocks=[{"type": "chips", "items": faculty_chips}]
+                )
+
+            dept_name = faculty_departments.get(entity)
+
+            if not dept_name:
+                return self._respond(con, "fallback", None, lang)
+
+            rows = con.execute(
+                """
+                SELECT name, designation
+                FROM college_faculty
+                WHERE department = ?
+                ORDER BY name COLLATE NOCASE
+                """,
+                (dept_name,)
+            ).fetchall()
+
+            if not rows:
+                speech = f"No faculty records are currently available for {dept_name}."
+                return self._mk(
+                    "faculty", entity, lang,
+                    "Faculty Members", speech
+                )
+
+            # Complete faculty list displayed on the kiosk.
+            faculty_lines = [
+                f"{index}. {row['name']} - {row['designation'] or 'Faculty'}"
+                for index, row in enumerate(rows, start=1)
+            ]
+
+            # Spoken answer.
+            names = ", ".join(row["name"] for row in rows)
+            speech = (
+                f"There are {len(rows)} faculty members in {dept_name}. "
+                f"The faculty members are: {names}."
+            )
+
+            return self._mk(
+                "faculty", entity, lang,
+                "Faculty Members",
+                speech,
+                blocks=[
+                    {
+                        "type": "text",
+                        "text": "\n".join(faculty_lines)
+                    }
+                ]
+            )
+        
 
         # ---- location ---------------------------------------------------------------
         if intent == "location":
@@ -342,34 +417,75 @@ class Responder:
             return self._location_answer(con, entity, lang)
 
         # ---- entity only ("library", "CSE department") -------------------------------
+        
+        # ---- entity only ("library", "CSE department") -------------------------------
         if intent == "entity_info":
             if entity in DEPARTMENT_IDS:
-                dep = con.execute("SELECT * FROM departments WHERE code=?", (entity,)).fetchone()
+                dep = con.execute(
+                    "SELECT * FROM departments WHERE code=?", (entity,)
+                ).fetchone()
+
+                if not dep:
+                    return self._respond(con, "fallback", None, lang)
+
                 loc = self._loc(con, dep["location_id"])
-                loc_name = _l(loc, "name", lang)
+                loc_name = _l(loc, "name", lang) if loc else "Admin Block"
+
                 floor = DEPARTMENT_FLOORS.get(dep["code"].lower())
                 if floor:
                     loc_name = f"{loc_name}, {floor}"
-                speech = t["dept_info"].format(name=_l(dep, "name", lang), prog=t["dept_prog"][dep["programme"]],
-                                               loc=loc_name)
-                kv = [{"k": t["k_programme"], "v": t["dept_prog"][dep["programme"]]},
-                      {"k": t["k_hod"], "v": dep["hod_name"] or t["k_hod_pending"]},
-                      {"k": t["k_location"], "v": loc_name}]
-                return self._mk("entity_info", entity, lang, _l(dep, "name", lang), speech,
-                                blocks=[{"type": "kv", "rows": kv}],
-                                map_=self._route(con, dep["location_id"], lang),
-                                suggestions=[{"label": CHIP[lang]["hod"], "intent": "hod", "entity": entity}] +
-                                self._chips(lang, "fees", "admissions"))
+
+                speech = t["dept_info"].format(
+                    name=_l(dep, "name", lang),
+                    prog=t["dept_prog"][dep["programme"]],
+                    loc=loc_name
+                )
+
+                kv = [
+                    {"k": t["k_programme"], "v": t["dept_prog"][dep["programme"]]},
+                    {"k": t["k_hod"], "v": dep["hod_name"] or t["k_hod_pending"]},
+                    {"k": t["k_location"], "v": loc_name}
+                ]
+
+                return self._mk(
+                    "entity_info", entity, lang,
+                    _l(dep, "name", lang), speech,
+                    blocks=[{"type": "kv", "rows": kv}],
+                    map_=self._route(con, dep["location_id"], lang),
+                    suggestions=[
+                        {"label": CHIP[lang]["hod"], "intent": "hod", "entity": entity}
+                    ] + self._chips(lang, "fees", "admissions")
+                )
+
             if entity in FACILITY_IDS:
                 loc = self._loc(con, entity)
                 speech = self._info(con, entity, lang)
+
+                # Hostel has information but no map location.
+                if not loc:
+                    hostel_titles = {
+                        "en": "Hostel",
+                        "kn": "ಹಾಸ್ಟೆಲ್",
+                        "tu": "ಹಾಸ್ಟೆಲ್"
+                    }
+
+                    return self._mk(
+                        "entity_info", entity, lang,
+                        hostel_titles.get(lang, "Hostel"),
+                        speech,
+                        blocks=[{"type": "text", "text": speech}]
+                    )
+
                 ans = self._location_answer(con, entity, lang)
-                ans["speech"] = speech + (" " + ans["speech"] if entity not in ("entrance",) else "")
+                ans["speech"] = speech + " " + ans["speech"]
                 ans["text"] = ans["speech"]
                 ans["intent"] = "entity_info"
-                ans["blocks"] = [{"type": "text", "text": speech}] + ans["blocks"]
+                ans["blocks"] = [
+                    {"type": "text", "text": speech}
+                ] + ans["blocks"]
                 ans["title"] = _l(loc, "name", lang)
                 return ans
+
 
         # ---- nothing understood ------------------------------------------------------
         return self._respond(con, "fallback", None, lang)

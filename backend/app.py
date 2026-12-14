@@ -1,3 +1,4 @@
+
 """
 CampusVoice Kiosk - Flask server
 ================================
@@ -7,14 +8,16 @@ Offline multilingual (Kannada / Tulu / English) voice assistant for SMVITM.
 
 Routes
     /                  kiosk display (Mitra + map)
-    /admin             usage dashboard (queries, languages, latency, ratings)
-    /api/status        health check (database, NLU, Vosk, TTS engines, network)
-    /api/query         POST {text|intent[,entity],lang}  -> answer JSON
-    /api/tts           POST {text,lang} -> audio  (dual-engine, 503 => browser voice)
-    /api/stt           POST raw 16 kHz mono WAV (?lang=en) -> {text}   (Vosk, offline)
-    /api/map           campus map geometry + walkway graph
+    /admin             usage dashboard
+    /api/status        health check
+    /api/query         POST {text|intent[,entity],lang}
+    /api/tts           POST {text,lang} -> audio
+    /api/stt           POST raw 16 kHz mono WAV
+    /api/map           campus map geometry
+    /api/route         campus directions
     /api/feedback      POST {rating 1-5, query_id}
 """
+
 from __future__ import annotations
 
 import os
@@ -23,24 +26,26 @@ import sys
 import time
 import webbrowser
 from threading import Timer
+
 from flask import Flask, Response, jsonify, render_template, request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 PROJECT_ROOT = os.path.dirname(ROOT)
 
-from src.database import db_setup                      # noqa: E402
-from src.nlu.entities import ENTITIES                  # noqa: E402
-from src.nlu.matcher import Matcher, has_kannada       # noqa: E402
-from src.nlu.responder import Responder                # noqa: E402
-from src.voice.stt import get_vosk                     # noqa: E402
-from src.voice.tts import tts_service                  # noqa: E402
+from src.database import db_setup
+from src.nlu.entities import ENTITIES
+from src.nlu.matcher import Matcher, has_kannada
+from src.nlu.responder import Responder
+from src.nlu.college_search import search_college_info
+from src.voice.stt import get_vosk
+from src.voice.tts import tts_service
+
 
 # --------------------------------------------------------------------------- #
-#  INTENTS - add English, Kannada, Tulu or romanised ("Kanglish") keywords    #
-#  here.  Phrases from every language are searched together, so code-mixed   #
-#  speech such as "CSE HOD ಎಲ್ಲಿದ್ದಾರೆ" works.                              #
+# INTENTS
 # --------------------------------------------------------------------------- #
+
 INTENTS = {
     "greeting": {
         "en": ["hello", "hi", "hey", "hey mitra", "hello mitra", "good morning", "good afternoon", "good evening",
@@ -52,7 +57,7 @@ INTENTS = {
         "en": ["admission", "admissions", "how to join", "how can i join", "how to apply", "apply for admission",
                "want to join", "join the college", "seat", "eligibility", "kcet", "cet", "comedk", "counselling",
                "counseling", "documents required", "required documents", "admission process", "take admission"],
-        "kn": ["ಪ್ರವೇಶ", "ಅಡ್ಮಿಷನ್", "ದಾಖಲಾತಿ", "ಸೇರಲು", "ಸೇರಬೇಕು", "ಸೀಟು", "ಸೀಟ್", "ಅರ್ಜಿ", "ಸಿಇಟಿ",
+        "kn": ["ಪ್ರವೇಶ", "ಅಡ್ಮிஷನ್", "ದಾಖಲಾತಿ", "ಸೇರಲು", "ಸೇರಬೇಕು", "ಸೀಟು", "ಸೀಟ್", "ಅರ್ಜಿ", "ಸಿಇಟಿ",
                "ಕಾಮೆಡ್", "ಅರ್ಹತೆ", "ಕೌನ್ಸೆಲಿಂಗ್", "pravesha", "admission bekku"],
         "tu": ["ಪ್ರವೇಶ", "ಅಡ್ಮಿಷನ್", "ಸೇರ್ಪುಗ", "ಸೇರೊಡು", "ಸೀಟ್", "ಅರ್ಜಿ", "ಸೇರ್‌ವೊಡು"],
     },
@@ -71,11 +76,36 @@ INTENTS = {
         "tu": ["ವಿಭಾಗೊಲು", "ವಿಭಾಗ", "ಕೋರ್ಸ್", "ಕೋರ್ಸ್‌ಲು", "ಬ್ರಾಂಚ್", "ಏತ್ ವಿಭಾಗ", "ಯಾವ ವಿಭಾಗ"],
     },
     "hod": {
-        "en": ["hod", "h o d", "head of department", "head of the department", "who is the hod", "hod cabin",
-               "hod office", "department head", "meet the hod", "department chief"],
+        "en": [
+    "hod", "h o d", "head of department",
+    "head of the department", "who is the hod",
+    "hod cabin", "hod office", "department head",
+    "meet the hod", "department chief",
+    "head of cse", "head of the cse department",
+    "main of cse", "main of the cse department",
+    "who is the cse head", "cse department head",
+    "who leads cse"
+],
         "kn": ["ಎಚ್ಒಡಿ", "ಹೆಚ್ಒಡಿ", "ಎಚ್.ಒ.ಡಿ", "ಹೆಚ್ ಓ ಡಿ", "ಎಚ್ ಒ ಡಿ", "ವಿಭಾಗ ಮುಖ್ಯಸ್ಥ", "ವಿಭಾಗದ ಮುಖ್ಯಸ್ಥ",
                "ಮುಖ್ಯಸ್ಥರು", "ಮುಖ್ಯಸ್ಥ", "ಎಚ್ಒಡಿ ಯಾರು"],
         "tu": ["ಎಚ್ಒಡಿ", "ಹೆಚ್ಒಡಿ", "ವಿಭಾಗದ ಮುಖ್ಯಸ್ಥೆರ್", "ಮುಖ್ಯಸ್ಥೆರ್", "ಮುಖ್ಯಸ್ಥೆ", "ಎಚ್ಒಡಿ ಏರ್"],
+    },
+        "faculty": {
+        "en": [
+            "faculty", "faculties", "faculty members",
+            "teaching staff", "staff members",
+            "list of faculty", "show faculty",
+            "faculty details", "teachers in department",
+            "lecturers"
+        ],
+        "kn": [
+            "faculty", "faculties", "faculty members",
+            "teaching staff", "teachers"
+        ],
+        "tu": [
+            "faculty", "faculties", "faculty members",
+            "teaching staff", "teachers"
+        ],
     },
     "location": {
         "en": ["where is", "where's", "where can i find", "how to reach", "how do i reach", "how do i go to",
@@ -94,7 +124,7 @@ INTENTS = {
     },
     "placements": {
         "en": ["placement", "placements", "campus placement", "jobs", "recruitment", "companies visit",
-                "training and placement", "job opportunities", "internship"],
+               "training and placement", "job opportunities", "internship"],
         "kn": ["ಉದ್ಯೋಗ", "ಪ್ಲೇಸ್‌ಮೆಂಟ್", "ಪ್ಲೇಸ್ಮೆಂಟ್", "ನೌಕರಿ", "ಕಂಪನಿ", "ಇಂಟರ್ನ್‌ಶಿಪ್", "ಕ್ಯಾಂಪಸ್ ಸಂದರ್ಶನ"],
         "tu": ["ಉದ್ಯೋಗ", "ಪ್ಲೇಸ್‌ಮೆಂಟ್", "ಪ್ಲೇಸ್ಮೆಂಟ್", "ನೌಕರಿ", "ಕಂಪನಿ"],
     },
@@ -113,6 +143,18 @@ INTENTS = {
         "en": ["bus", "college bus", "bus route", "bus pass", "transport", "bus facility", "bus timing", "bus stop"],
         "kn": ["ಬಸ್", "ಕಾಲೇಜು ಬಸ್", "ಬಸ್ ಮಾರ್ಗ", "ಸಾರಿಗೆ", "ಬಸ್ ನಿಲ್ದಾಣ", "ಬಸ್ ಪಾಸ್"],
         "tu": ["ಬಸ್", "ಕಾಲೇಜು ಬಸ್", "ಬಸ್ ಮಾರ್ಗ", "ಸಾರಿಗೆ", "ಬಸ್ ಪಾಸ್"],
+    },
+    "principal": {
+        "en": [
+            "principal",
+            "who is the principal",
+            "who is our principal",
+            "name of the principal",
+            "college principal",
+            "tell me about the principal"
+        ],
+        "kn": [],
+        "tu": [],
     },
     "about_college": {
         "en": ["about the college", "about college", "about smvitm", "tell me about the college", "what is smvitm",
@@ -141,15 +183,21 @@ INTENTS = {
         "kn": ["ಸಹಾಯ", "ಸಹಾಯ ಮಾಡಿ", "ನೀನು ಏನು ಮಾಡಬಹುದು", "ಏನು ಕೇಳಬಹುದು", "ನೀವು ಏನು ಮಾಡಬಲ್ಲಿರಿ"],
         "tu": ["ಸಹಾಯ", "ಸಹಾಯ ಮಲ್ಪುಲೆ", "ಈರ್ ಎಂಚ ಸಹಾಯ ಮಲ್ಪುವೆರ್", "ಏತ್ ಕೇನೊಲಿ"],
     },
+
 }
 
+
 # --------------------------------------------------------------------------- #
+# FLASK APPLICATION
+# --------------------------------------------------------------------------- #
+
 app = Flask(
     __name__,
     template_folder=os.path.join(PROJECT_ROOT, "frontend", "templates"),
     static_folder=os.path.join(PROJECT_ROOT, "frontend", "static"),
     static_url_path="/static"
 )
+
 app.config["JSON_AS_ASCII"] = False
 app.json.ensure_ascii = False
 
@@ -171,20 +219,26 @@ _net_cache = {"t": 0.0, "ok": False}
 
 
 def internet_available() -> bool:
-    """Cheap, cached reachability probe (TCP to a public DNS resolver)."""
+    """Cheap, cached reachability probe."""
     if time.time() - _net_cache["t"] < 8:
         return _net_cache["ok"]
+
     ok = False
+
     try:
         socket.create_connection(("1.1.1.1", 53), timeout=0.6).close()
         ok = True
     except OSError:
         pass
+
     _net_cache.update(t=time.time(), ok=ok)
     return ok
 
 
 # --------------------------------------------------------------------------- #
+# MAIN PAGES
+# --------------------------------------------------------------------------- #
+
 @app.get("/")
 def index():
     return render_template("index.html")
@@ -195,169 +249,406 @@ def admin():
     return render_template("admin.html")
 
 
+# --------------------------------------------------------------------------- #
+# STATUS
+# --------------------------------------------------------------------------- #
+
 @app.get("/api/status")
 def status():
     con = _db()
+
     try:
-        counts = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-                  for t in ("departments", "locations", "fees", "info", "query_log")}
+        counts = {
+            t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+            for t in ("departments", "locations", "fees", "info", "query_log")
+        }
         db_ok = True
-    except Exception as exc:  # pragma: no cover
+
+    except Exception as exc:
         counts, db_ok = {"error": str(exc)}, False
+
     finally:
         con.close()
+
     return jsonify({
         "status": "ok" if db_ok else "degraded",
         "uptime_s": int(time.time() - STARTED),
-        "database": {"ok": db_ok, "path": os.path.relpath(DB_PATH, ROOT), **counts},
-        "nlu": {"engine": "rapidfuzz" if matcher.using_rapidfuzz else "difflib-fallback",
-                "phrases": len(matcher.phrases), "aliases": len(matcher.aliases)},
+        "database": {
+            "ok": db_ok,
+            "path": os.path.relpath(DB_PATH, ROOT),
+            **counts
+        },
+        "nlu": {
+            "engine": "rapidfuzz" if matcher.using_rapidfuzz else "difflib-fallback",
+            "phrases": len(matcher.phrases),
+            "aliases": len(matcher.aliases)
+        },
         "vosk": vosk_service.status(),
         "tts": tts_service.status(),
-        "internet": internet_available(),
+        "internet": internet_available()
     })
 
+
+# --------------------------------------------------------------------------- #
+# QUERY API
+# --------------------------------------------------------------------------- #
 
 @app.post("/api/query")
 def query():
     t0 = time.perf_counter()
+
     body = request.get_json(silent=True) or {}
     text = (body.get("text") or "").strip()
+
     lang = body.get("lang") if body.get("lang") in ("en", "kn", "tu") else "en"
-    intent, entity, conf = body.get("intent"), body.get("entity"), 100.0
+
+    intent = body.get("intent")
+    entity = body.get("entity")
+    conf = 100.0
+
     source = "touch" if intent else "voice"
 
+    # Run normal NLU when an intent is not already supplied.
     if not intent:
         parsed = matcher.parse(text)
-        intent, entity, conf = parsed.intent, parsed.entity, parsed.confidence
-        # Script switch: Kannada-script speech while the UI is English -> answer in Kannada
+
+        intent = parsed.intent
+        entity = parsed.entity
+        conf = parsed.confidence
+
+        # Detect Kannada script.
         if lang == "en" and has_kannada(text):
             lang = "kn"
+
         if intent is None:
             intent = "fallback"
+
+    # Get the normal answer first.
     ans = responder.respond(intent, entity, lang)
+
+    # Search college chunks for relevant English information questions.
+    # Preserve structured responses for fees, HOD, locations, timings,
+    # greetings, and other special intents.
+    chunk_search_intents = {
+    "fallback",
+    "admissions",
+    "departments",
+    "placements",
+    "about_college",
+    "principal",
+    "transport",
+    "scholarship",
+    "contact"
+}
+
+    if lang == "en" and text and intent in chunk_search_intents:
+
+        result = search_college_info(text)
+
+        if result and result["score"] >= 0.7:
+
+            # Make sure placement questions do not receive unrelated
+            # department or MBA information.
+            if intent == "placements":
+                topic = result["topic"].lower()
+                section = result["section"].lower()
+                answer = result["text"].lower()
+
+                if not any(word in topic + " " + section + " " + answer
+                           for word in ["placement", "recruitment", "career", "training"]):
+                    result = None
+
+        if result and result["score"] >= 0.7:
+
+            title = result["topic"]
+
+            if result["section"]:
+                title += " - " + result["section"]
+
+            speech = result["text"]
+
+            ans.update({
+                "intent": "college_info",
+                "entity": None,
+                "title": title,
+                "speech": speech,
+                "text": speech,
+                "blocks": [],
+                "map": None,
+                "mood": None
+            })
+
+    # Calculate response time.
     latency = round((time.perf_counter() - t0) * 1000, 2)
 
+    # Save query in database.
     qid = None
+
     try:
         con = _db()
+
         cur = con.execute(
-            "INSERT INTO query_log (text, lang, intent, entity, confidence, latency_ms, source) VALUES (?,?,?,?,?,?,?)",
-            (text or f"[{intent}]", lang, ans["intent"] if intent != "fallback" else "fallback", entity,
-             conf, latency, source))
+            "INSERT INTO query_log "
+            "(text, lang, intent, entity, confidence, latency_ms, source) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (
+                text or f"[{intent}]",
+                lang,
+                ans["intent"],
+                entity,
+                conf,
+                latency,
+                source
+            )
+        )
+
         qid = cur.lastrowid
+
         con.commit()
         con.close()
-    except Exception:
-        pass
 
-    ans.update({"query_id": qid, "confidence": round(conf, 1), "latency_ms": latency, "heard": text})
+    except Exception as exc:
+        print("Query log error:", exc)
+
+    ans.update({
+        "query_id": qid,
+        "confidence": round(conf, 1),
+        "latency_ms": latency,
+        "heard": text
+    })
+
     return jsonify(ans)
 
+
+# --------------------------------------------------------------------------- #
+# TEXT TO SPEECH
+# --------------------------------------------------------------------------- #
 
 @app.post("/api/tts")
 def tts():
     body = request.get_json(silent=True) or {}
-    text, lang = (body.get("text") or "").strip(), body.get("lang", "en")
+
+    text = (body.get("text") or "").strip()
+    lang = body.get("lang", "en")
+
     if not text:
         return jsonify({"error": "empty text"}), 400
+
     try:
         data, mime, engine = tts_service.synthesize(text, lang)
+
     except Exception as exc:
-        # 503 tells the browser to switch to its built-in offline voice
-        return jsonify({"fallback": "browser", "reason": str(exc)[:300]}), 503
+        return jsonify({
+            "fallback": "browser",
+            "reason": str(exc)[:300]
+        }), 503
+
     resp = Response(data, mimetype=mime)
     resp.headers["X-TTS-Engine"] = engine
     resp.headers["Cache-Control"] = "no-store"
+
     return resp
 
+
+# --------------------------------------------------------------------------- #
+# SPEECH TO TEXT
+# --------------------------------------------------------------------------- #
 
 @app.post("/api/stt")
 def stt():
     lang = request.args.get("lang", "en")
     wav = request.get_data()
+
     audio_dir = os.path.join(PROJECT_ROOT, "data", "audio_cache")
     os.makedirs(audio_dir, exist_ok=True)
+
     with open(os.path.join(audio_dir, "test_recording.wav"), "wb") as f:
         f.write(wav)
+
     print("Audio saved:", len(wav), "bytes")
+
     if not wav:
         return jsonify({"error": "no audio"}), 400
+
     try:
         text = vosk_service.transcribe(wav, lang)
-    except Exception as exc:
-        return jsonify({"error": str(exc), "available": vosk_service.loaded}), 503
-    return jsonify({"text": text, "engine": "vosk"})
 
+    except Exception as exc:
+        return jsonify({
+            "error": str(exc),
+            "available": vosk_service.loaded
+        }), 503
+
+    return jsonify({
+        "text": text,
+        "engine": "vosk"
+    })
+
+
+# --------------------------------------------------------------------------- #
+# CAMPUS MAP
+# --------------------------------------------------------------------------- #
 
 @app.get("/api/map")
 def map_data():
     return jsonify(responder.map_data())
 
 
+# --------------------------------------------------------------------------- #
+# CAMPUS ROUTE
+# --------------------------------------------------------------------------- #
+
 @app.get("/api/route")
 def route():
-    r = responder.route(request.args.get("to", ""), request.args.get("lang", "en"))
-    return (jsonify(r), 200) if r else (jsonify({"error": "unknown location"}), 404)
+    r = responder.route(
+        request.args.get("to", ""),
+        request.args.get("lang", "en")
+    )
 
+    return (jsonify(r), 200) if r else (
+        jsonify({"error": "unknown location"}),
+        404
+    )
+
+
+# --------------------------------------------------------------------------- #
+# FEEDBACK
+# --------------------------------------------------------------------------- #
 
 @app.post("/api/feedback")
 def feedback():
     body = request.get_json(silent=True) or {}
+
     try:
         rating = int(body.get("rating"))
+
     except (TypeError, ValueError):
         return jsonify({"error": "rating 1-5 required"}), 400
+
     if not 1 <= rating <= 5:
         return jsonify({"error": "rating 1-5 required"}), 400
+
     con = _db()
-    con.execute("INSERT INTO feedback (query_id, rating) VALUES (?,?)", (body.get("query_id"), rating))
+
+    con.execute(
+        "INSERT INTO feedback (query_id, rating) VALUES (?,?)",
+        (body.get("query_id"), rating)
+    )
+
     con.commit()
     con.close()
+
     return jsonify({"ok": True})
 
+
+# --------------------------------------------------------------------------- #
+# ADMIN DASHBOARD STATISTICS
+# --------------------------------------------------------------------------- #
 
 @app.get("/api/admin/stats")
 def admin_stats():
     con = _db()
-    q = lambda sql, *a: [dict(r) for r in con.execute(sql, a)]
+
+    q = lambda sql, *a: [
+        dict(r) for r in con.execute(sql, a)
+    ]
+
     out = {
-        "total": con.execute("SELECT COUNT(*) FROM query_log").fetchone()[0],
-        "avg_latency_ms": con.execute("SELECT ROUND(AVG(latency_ms),2) FROM query_log").fetchone()[0],
-        "max_latency_ms": con.execute("SELECT ROUND(MAX(latency_ms),2) FROM query_log").fetchone()[0],
-        "fallbacks": con.execute("SELECT COUNT(*) FROM query_log WHERE intent='fallback'").fetchone()[0],
-        "avg_rating": con.execute("SELECT ROUND(AVG(rating),2) FROM feedback").fetchone()[0],
-        "ratings": con.execute("SELECT COUNT(*) FROM feedback").fetchone()[0],
-        "by_lang": q("SELECT lang AS k, COUNT(*) AS n FROM query_log GROUP BY lang ORDER BY n DESC"),
-        "by_intent": q("SELECT intent AS k, COUNT(*) AS n FROM query_log GROUP BY intent ORDER BY n DESC LIMIT 12"),
-        "by_source": q("SELECT source AS k, COUNT(*) AS n FROM query_log GROUP BY source"),
-        "recent": q("SELECT id, ts, text, lang, intent, entity, confidence, latency_ms, source "
-                    "FROM query_log ORDER BY id DESC LIMIT 25"),
+        "total": con.execute(
+            "SELECT COUNT(*) FROM query_log"
+        ).fetchone()[0],
+
+        "avg_latency_ms": con.execute(
+            "SELECT ROUND(AVG(latency_ms),2) FROM query_log"
+        ).fetchone()[0],
+
+        "max_latency_ms": con.execute(
+            "SELECT ROUND(MAX(latency_ms),2) FROM query_log"
+        ).fetchone()[0],
+
+        "fallbacks": con.execute(
+            "SELECT COUNT(*) FROM query_log WHERE intent='fallback'"
+        ).fetchone()[0],
+
+        "avg_rating": con.execute(
+            "SELECT ROUND(AVG(rating),2) FROM feedback"
+        ).fetchone()[0],
+
+        "ratings": con.execute(
+            "SELECT COUNT(*) FROM feedback"
+        ).fetchone()[0],
+
+        "by_lang": q(
+            "SELECT lang AS k, COUNT(*) AS n "
+            "FROM query_log GROUP BY lang ORDER BY n DESC"
+        ),
+
+        "by_intent": q(
+            "SELECT intent AS k, COUNT(*) AS n "
+            "FROM query_log GROUP BY intent ORDER BY n DESC LIMIT 12"
+        ),
+
+        "by_source": q(
+            "SELECT source AS k, COUNT(*) AS n "
+            "FROM query_log GROUP BY source"
+        ),
+
+        "recent": q(
+            "SELECT id, ts, text, lang, intent, entity, confidence, latency_ms, source "
+            "FROM query_log ORDER BY id DESC LIMIT 25"
+        )
     }
+
     con.close()
+
     return jsonify(out)
 
 
+# --------------------------------------------------------------------------- #
+# DISABLE CACHE FOR KIOSK FILES
+# --------------------------------------------------------------------------- #
+
 @app.after_request
 def no_cache_static(resp):
-    # kiosks should always pick up edited CSS/JS after a restart
     if request.path.startswith("/static/") or request.path == "/":
         resp.headers["Cache-Control"] = "no-cache"
+
     return resp
 
 
+# --------------------------------------------------------------------------- #
+# START SERVER
+# --------------------------------------------------------------------------- #
 
 if __name__ == "__main__":
+
     port = int(os.environ.get("PORT", 5000))
+
     print("=" * 62)
     print("  CampusVoice Kiosk  -  SMVITM")
     print(f"  Open  http://localhost:{port}   (admin: /admin, health: /api/status)")
-    print(f"  NLU engine : {'RapidFuzz' if matcher.using_rapidfuzz else 'difflib fallback (pip install rapidfuzz)'}")
-    print(f"  Vosk       : {'loaded' if vosk_service.loaded else 'not loaded (optional)'}")
-    print(f"  TTS cache  : {tts_service.status()['cache_files']} pre-generated audio files")
+    print(
+        f"  NLU engine : "
+        f"{'RapidFuzz' if matcher.using_rapidfuzz else 'difflib fallback (pip install rapidfuzz)'}"
+    )
+    print(
+        f"  Vosk       : "
+        f"{'loaded' if vosk_service.loaded else 'not loaded (optional)'}"
+    )
+    print(
+        f"  TTS cache  : "
+        f"{tts_service.status()['cache_files']} pre-generated audio files"
+    )
     print("=" * 62)
 
-    Timer(1.5, lambda: webbrowser.open(f"http://127.0.0.1:{port}")).start()
+    Timer(
+        1.5,
+        lambda: webbrowser.open(f"http://127.0.0.1:{port}")
+    ).start()
 
-    app.run(host="0.0.0.0", port=port, debug=False, threaded=True)
-
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False,
+        threaded=True
+    )

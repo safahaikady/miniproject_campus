@@ -212,28 +212,78 @@
   }
 
   /* ---------------- microphone ---------------- */
-  async function toggleMic() {
+
+async function toggleMic() {
     resetIdle();
-    if (listening) { Voice.cancelListen(); return; }
-    listening = true; busy = true; token++;
-    Voice.stopSpeaking(); CampusMap.clear();
-    $('#mic').classList.add('live'); setSt('listening'); status(T().listening); heard('');
-    let text = '';
-    try {
-      text = await Voice.listen(lang, {
-        onInterim: (t) => heard(t),
-        onLevel: (v) => $$('#meter i').forEach((b, i) => { b.style.height = (0.4 + Math.max(0.05, v * (0.6 + 0.5 * Math.sin(i * 1.3 + performance.now() / 90))) * 2.2) + 'rem'; b.style.opacity = 0.45 + v; }),
-        onFallback: () => status(T().offline_stt),
-      });
-    } catch (e) {
-      listening = false; busy = false; $('#mic').classList.remove('live'); resetMeter(); setSt('idle');
-      status(e && e.error === 'vosk-unavailable' ? T().vosk_missing : T().micerr);
-      return;
+
+    // Second click: stop recording and process question
+    if (listening) {
+        Voice.cancelListen();
+        return;
     }
-    listening = false; $('#mic').classList.remove('live'); resetMeter();
-    if (!text) { busy = false; setSt('idle'); heard(''); status(T().nothing); return; }
-    ask({ text });
-  }
+
+    if (busy) return;
+
+    listening = true;
+    busy = true;
+    token++;
+
+    Voice.stopSpeaking();
+    CampusMap.clear();
+
+    $('#mic').classList.add('live');
+    setSt('listening');
+    status(T().listening);
+    heard('');
+
+    let text = '';
+
+    try {
+        text = await Voice.listen(lang, {
+            onInterim: (t) => heard(t),
+
+            onLevel: (v) => $$('#meter i').forEach((b, i) => {
+                b.style.height =
+                    (0.4 + Math.max(0.05,
+                    v * (0.6 + 0.5 * Math.sin(
+                    i * 1.3 + performance.now() / 90))) * 2.2) + 'rem';
+
+                b.style.opacity = 0.45 + v;
+            }),
+
+            onFallback: () => status(T().offline_stt),
+        });
+
+    } catch (e) {
+        listening = false;
+        busy = false;
+
+        $('#mic').classList.remove('live');
+        resetMeter();
+        setSt('idle');
+
+        status(e && e.error === 'vosk-unavailable'
+            ? T().vosk_missing : T().micerr);
+
+        return;
+    }
+
+    listening = false;
+    busy = false;
+
+    $('#mic').classList.remove('live');
+    resetMeter();
+
+    if (!text.trim()) {
+        setSt('idle');
+        heard('');
+        status(T().nothing);
+        return;
+    }
+
+    ask({ text: text.trim() });
+}
+
   function resetMeter() { $$('#meter i').forEach(b => { b.style.height = ''; b.style.opacity = ''; }); }
 
   /* ---------------- standby <-> active ---------------- */

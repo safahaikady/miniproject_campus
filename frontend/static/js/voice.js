@@ -122,10 +122,17 @@
 
   /* ------------------------------ INPUT ------------------------------- */
   let stream = null, meterRaf = 0;
+  let activeStop = null;
 
   async function openMic() {
     if (stream && stream.active) return stream;
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    stream = await navigator.mediaDevices.getUserMedia({
+    audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+    }
+});
     return stream;
   }
   function closeMic() {
@@ -148,29 +155,80 @@
     loop();
   }
 
-  function webSpeech(lang, cb) {
+
+function webSpeech(lang, cb) {
     return new Promise((resolve, reject) => {
-      const rec = new SR();
-      rec.lang = SR_LANG[lang]; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-      let finalText = '', done = false;
-      const finish = (fn, v) => { if (!done) { done = true; clearTimeout(guard); fn(v); } };
-      const guard = setTimeout(() => { try { rec.stop(); } catch (e) {} }, 11000);
-      rec.onresult = (ev) => {
-        let interim = '';
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          const t = ev.results[i][0].transcript;
-          if (ev.results[i].isFinal) finalText += t; else interim += t;
+        const rec = new SR();
+
+        rec.lang = SR_LANG[lang];
+        rec.interimResults = true;
+        rec.continuous = true;
+        rec.maxAlternatives = 1;
+
+        let finalText = '';
+        let done = false;
+
+        const finish = () => {
+            if (done) return;
+            done = true;
+            activeStop = null;
+
+            try { rec.stop(); } catch (e) {}
+
+            resolve(finalText.trim());
+        };
+
+        activeStop = finish;
+
+        rec.onresult = (ev) => {
+            let interim = '';
+
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                const t = ev.results[i][0].transcript;
+
+                if (ev.results[i].isFinal) {
+                    finalText += t + ' ';
+                } else {
+                    interim += t;
+                }
+            }
+
+            cb.onInterim &&
+                cb.onInterim((finalText + interim).trim());
+        };
+
+        rec.onerror = (e) => {
+            if (done) return;
+
+            if (e.error === 'no-speech' || e.error === 'aborted') {
+                finish();
+                return;
+            }
+
+            done = true;
+            activeStop = null;
+            reject({ error: e.error });
+        };
+
+        rec.onend = () => {
+            if (!done) {
+                // Unexpected browser stop
+                done = true;
+                activeStop = null;
+                resolve(finalText.trim());
+            }
+        };
+
+        try {
+            rec.start();
+        } catch (e) {
+            done = true;
+            activeStop = null;
+            reject({ error: 'start-failed' });
         }
-        cb.onInterim && cb.onInterim((finalText + ' ' + interim).trim());
-      };
-      rec.onerror = (e) => {
-        if (e.error === 'no-speech' || e.error === 'aborted') return finish(resolve, '');
-        finish(reject, { error: e.error });
-      };
-      rec.onend = () => finish(resolve, finalText.trim());
-      try { rec.start(); } catch (e) { finish(reject, { error: 'start-failed' }); }
     });
-  }
+}
+
 
   /* --- offline path: record 16 kHz mono WAV, endpoint on silence, send to Vosk --- */
   function encodeWav(float32, rate) {
@@ -197,84 +255,84 @@
   }
 
   
+
 function recordForVosk(lang, cb) {
-  return new Promise(async (resolve, reject) => {
-    const ac = audioCtx();
-
-    try {
-      if (ac.state === "suspended") {
-        await ac.resume();
-      }
-
-      const src = ac.createMediaStreamSource(stream);
-      const proc = ac.createScriptProcessor(4096, 1, 1);
-      const chunks = [];
-      let finished = false;
-
-      const finish = async () => {
-        if (finished) return;
-        finished = true;
-
-        clearTimeout(timer);
-        proc.disconnect();
-        src.disconnect();
-
-        if (!chunks.length) {
-          return reject({ error: "no-audio-captured" });
-        }
-
-        const all = new Float32Array(
-          chunks.reduce((n, c) => n + c.length, 0)
-        );
-
-        let offset = 0;
-        chunks.forEach(c => {
-          all.set(c, offset);
-          offset += c.length;
-        });
-        console.log("Captured audio chunks:", chunks.length);
-
-        const wav = encodeWav(
-          downsample(all, ac.sampleRate, 16000),
-          16000
-        );
+    return new Promise(async (resolve, reject) => {
+        const ac = audioCtx();
 
         try {
-          const response = await fetch(
-            "/api/stt?lang=" + lang,
-            { method: "POST", body: wav }
-          );
+            if (ac.state === 'suspended') await ac.resume();
 
-          const result = await response.json();
+            const src = ac.createMediaStreamSource(stream);
+            const proc = ac.createScriptProcessor(4096, 1, 1);
+            const chunks = [];
+            let finished = false;
 
-          if (!response.ok) {
-            return reject(result);
-          }
+            const finish = async () => {
+                if (finished) return;
+                finished = true;
+                activeStop = null;
 
-          console.log("Vosk result:", result);
-          resolve(result.text || "");
+                proc.disconnect();
+                src.disconnect();
+
+                if (!chunks.length) {
+                    return reject({ error: 'no-audio-captured' });
+                }
+
+                const all = new Float32Array(
+                    chunks.reduce((n, c) => n + c.length, 0)
+                );
+
+                let offset = 0;
+                chunks.forEach(c => {
+                    all.set(c, offset);
+                    offset += c.length;
+                });
+
+                const wav = encodeWav(
+                    downsample(all, ac.sampleRate, 16000),
+                    16000
+                );
+
+                try {
+                    const response = await fetch(
+                        '/api/stt?lang=' + lang,
+                        { method: 'POST', body: wav }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) return reject(result);
+
+                    resolve(result.text || '');
+                } catch (error) {
+                    reject(error);
+                }
+            };
+
+            activeStop = finish;
+
+            proc.onaudioprocess = (event) => {
+                if (finished) return;
+
+                chunks.push(
+                    new Float32Array(event.inputBuffer.getChannelData(0))
+                );
+
+                if (cb.onInterim) cb.onInterim('Recording...');
+            };
+
+            src.connect(proc);
+            proc.connect(ac.destination);
+
         } catch (error) {
-          reject(error);
+            activeStop = null;
+            reject(error);
         }
-      };
-
-      proc.onaudioprocess = (event) => {
-        chunks.push(
-          new Float32Array(event.inputBuffer.getChannelData(0))
-        );
-        if (cb.onInterim) cb.onInterim("Recording...");
-      };
-
-      src.connect(proc);
-      proc.connect(ac.destination);
-
-      const timer = setTimeout(finish, 5000);
-
-    } catch (error) {
-      reject(error);
-    }
-  });
+    });
 }
+
 
 
   /** Listen once. Resolves with the transcript ('' if nothing was heard). */
@@ -297,7 +355,9 @@ function recordForVosk(lang, cb) {
     } finally { closeMic(); }
   }
 
-  function cancelListen() { closeMic(); }
+ function cancelListen() {
+    if (activeStop) activeStop();
+}
 
   window.Voice = { speak, stopSpeaking, listen, cancelListen, hasWebSpeech: !!SR };
   if ('speechSynthesis' in window) speechSynthesis.getVoices();

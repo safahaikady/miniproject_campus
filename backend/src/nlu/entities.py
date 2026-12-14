@@ -34,6 +34,19 @@ ENTITIES = {
         "ಎಂಬಿಎ", "ಎಂ ಬಿ ಎ", "ಮ್ಯಾನೇಜ್ಮೆಂಟ್ ವಿಭಾಗ",
         "ಬಿಸಿನೆಸ್ ಅಡ್ಮಿನಿಸ್ಟ್ರೇಶನ್"
     ],
+        "aiml": [
+        "aiml", "ai ml", "a i m l", "ai and ml",
+        "artificial intelligence and machine learning",
+        "artificial intelligence machine learning",
+        "ai machine learning"
+    ],
+
+    "aids": [
+        "ai ds", "a i d s", "ai and ds",
+        "artificial intelligence and data science",
+        "artificial intelligence data science",
+        "ai data science"
+    ],
 
     "library": [
         "library", "libary", "librery", "books",
@@ -83,8 +96,8 @@ ENTITIES = {
     ],
 
     "admin": [
-        "administrative block", "admin block",
-        "administration", "admin", "principal",
+    "administrative block", "admin block",
+    "administration", "admin",
         "principal office", "principal's office",
         "admission office", "admissions office",
         "accounts", "accounts section", "accounts office",
@@ -123,9 +136,10 @@ DEPARTMENT_IDS = [
     "ece",
     "mech",
     "civil",
-    "mba"
+    "mba",
+    "aiml",
+    "aids"
 ]
-
 
 # Entities that carry their own static about paragraph in the info table
 FACILITY_IDS = [
