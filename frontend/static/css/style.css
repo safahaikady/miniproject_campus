@@ -253,3 +253,11 @@ body.standby .state-chip { display: none; }
   .stage { grid-template-columns: 1fr; } .quick { grid-template-columns: repeat(4, 1fr); } .map-card { grid-template-columns: 1fr; }
   .mitra-stage { height: 22rem; flex: none; }
 }
+
+/* long answers: keep the panel size, let it scroll */
+.answer.long { overflow-y: auto; }
+.answer.long .answer-text { max-height: none; overflow: visible; font-size: 1.12rem; flex-shrink: 0; }
+.answer.long .answer-blocks, .answer.long .answer-foot { flex-shrink: 0; }
+.answer-text { white-space: pre-line; }
+.blk-list { flex: 1 1 100%; columns: 2; column-gap: 1.6rem; list-style: none; font-size: 1.02rem; }
+.blk-list li { break-inside: avoid; padding: .15rem 0; }

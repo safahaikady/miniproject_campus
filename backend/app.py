@@ -34,10 +34,12 @@ sys.path.insert(0, ROOT)
 PROJECT_ROOT = os.path.dirname(ROOT)
 
 from src.database import db_setup
+from src.database.migrate import migrate
 from src.nlu.entities import ENTITIES
 from src.nlu.matcher import Matcher, has_kannada
 from src.nlu.responder import Responder
-from src.nlu.college_search import search_college_info
+from src.nlu.understanding import analyse
+from src.nlu.answers import Answerer
 from src.voice.stt import get_vosk
 from src.voice.tts import tts_service
 
@@ -202,8 +204,10 @@ app.config["JSON_AS_ASCII"] = False
 app.json.ensure_ascii = False
 
 DB_PATH = db_setup.ensure()
+migrate(DB_PATH)                 # adds the knowledge tables; never deletes anything
 matcher = Matcher(INTENTS, ENTITIES)
 responder = Responder(DB_PATH)
+answerer = Answerer(responder, DB_PATH)
 vosk_service = get_vosk()
 STARTED = time.time()
 
@@ -308,75 +312,21 @@ def query():
 
     source = "touch" if intent else "voice"
 
-    # Run normal NLU when an intent is not already supplied.
+    # Detect Kannada script.
+    if lang == "en" and has_kannada(text):
+        lang = "kn"
+
     if not intent:
-        parsed = matcher.parse(text)
-
-        intent = parsed.intent
-        entity = parsed.entity
+        # Typed or spoken question.  "context" is the previous answer's topic,
+        # sent by the kiosk so that follow-up questions work.
+        context = body.get("context") if isinstance(body.get("context"), dict) else None
+        parsed = analyse(text, matcher, context)
         conf = parsed.confidence
-
-        # Detect Kannada script.
-        if lang == "en" and has_kannada(text):
-            lang = "kn"
-
-        if intent is None:
-            intent = "fallback"
-
-    # Get the normal answer first.
-    ans = responder.respond(intent, entity, lang)
-
-    # Search college chunks for relevant English information questions.
-    # Preserve structured responses for fees, HOD, locations, timings,
-    # greetings, and other special intents.
-    chunk_search_intents = {
-    "fallback",
-    "admissions",
-    "departments",
-    "placements",
-    "about_college",
-    "principal",
-    "transport",
-    "scholarship",
-    "contact"
-}
-
-    if lang == "en" and text and intent in chunk_search_intents:
-
-        result = search_college_info(text)
-
-        if result and result["score"] >= 0.7:
-
-            # Make sure placement questions do not receive unrelated
-            # department or MBA information.
-            if intent == "placements":
-                topic = result["topic"].lower()
-                section = result["section"].lower()
-                answer = result["text"].lower()
-
-                if not any(word in topic + " " + section + " " + answer
-                           for word in ["placement", "recruitment", "career", "training"]):
-                    result = None
-
-        if result and result["score"] >= 0.7:
-
-            title = result["topic"]
-
-            if result["section"]:
-                title += " - " + result["section"]
-
-            speech = result["text"]
-
-            ans.update({
-                "intent": "college_info",
-                "entity": None,
-                "title": title,
-                "speech": speech,
-                "text": speech,
-                "blocks": [],
-                "map": None,
-                "mood": None
-            })
+        ans = answerer.handle(parsed, lang)
+        entity = ans.get("entity") or parsed.entity
+    else:
+        # A button or card was tapped.
+        ans = answerer.answer(intent, entity, lang)
 
     # Calculate response time.
     latency = round((time.perf_counter() - t0) * 1000, 2)
@@ -458,14 +408,6 @@ def tts():
 def stt():
     lang = request.args.get("lang", "en")
     wav = request.get_data()
-
-    audio_dir = os.path.join(PROJECT_ROOT, "data", "audio_cache")
-    os.makedirs(audio_dir, exist_ok=True)
-
-    with open(os.path.join(audio_dir, "test_recording.wav"), "wb") as f:
-        f.write(wav)
-
-    print("Audio saved:", len(wav), "bytes")
 
     if not wav:
         return jsonify({"error": "no audio"}), 400

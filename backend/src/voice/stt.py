@@ -76,11 +76,11 @@ class VoskService:
         import vosk
         from array import array
 
-        model = (
-            self.models.get(lang)
-            or self.models.get("en")
-            or next(iter(self.models.values()))
-        )
+        # Using the English model for Kannada/Tulu speech gives nonsense text,
+        # so say that no model is available (the screen then offers the cards).
+        model = self.models.get("kn" if lang == "tu" else lang)
+        if model is None:
+            raise RuntimeError("vosk-unavailable")
 
         with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
             channels = wf.getnchannels()
@@ -88,30 +88,15 @@ class VoskService:
             sample_rate = wf.getframerate()
             frames = wf.getnframes()
 
-            print("Audio channels:", channels)
-            print("Sample width:", sample_width)
-            print("Sample rate:", sample_rate)
-            print("Audio duration:", frames / sample_rate)
-
             if channels != 1 or sample_width != 2:
                 raise ValueError("Expected 16-bit mono WAV")
 
             audio_data = wf.readframes(frames)
-            with open("test_recording.wav", "wb") as f:
-                f.write(wav_bytes)
-            print("Test recording saved!")
-
-            samples = array("h", audio_data)
-            peak = max(map(abs, samples), default=0)
-            print("Audio peak:", peak)
-
             rec = vosk.KaldiRecognizer(model, sample_rate)
             rec.AcceptWaveform(audio_data)
 
             result = json.loads(rec.FinalResult())
             recognized = result.get("text", "").strip()
-
-            print("Vosk recognized:", recognized)
 
             return recognized
 

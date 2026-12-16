@@ -73,6 +73,7 @@
 
   /* ---------------- state ---------------- */
   let lang = 'en', token = 0, lastReq = null, lastQid = null, busy = false, listening = false;
+  let context = null;          // topic of the last answer, for follow-up questions
   let idleTimer = 0, hintTimer = 0, waveTimer = 0;
   const T = () => I18N[lang];
   const IDLE_MS = 75000;
@@ -124,7 +125,7 @@
     let ans;
     try {
       const [r] = await Promise.all([
-        fetch('/api/query', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...req, lang }) }),
+        fetch('/api/query', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...req, lang, context }) }),
         new Promise(res => setTimeout(res, 450)),               // let the "thinking" pose be seen
       ]);
       ans = await r.json();
@@ -134,6 +135,8 @@
     if (my !== token) return;
     if (ans.lang && ans.lang !== lang && !req.intent) { /* script-switched answer: keep UI lang, but speak in answer lang */ }
     lastQid = ans.query_id;
+    // remember the department across "who is the HOD?" / "and the faculty?"
+    context = { intent: ans.intent, entity: ans.entity || (context && context.entity) || null };
     render(ans);
     await say(ans, my);
   }
@@ -166,6 +169,10 @@
         const t = document.createElement('div'); t.className = 'blk-check-title'; t.textContent = b.title; box.appendChild(t);
         const u = document.createElement('ul'); u.className = 'blk-check';
         u.innerHTML = b.items.map(i => `<li>${i}</li>`).join(''); box.appendChild(u);
+      } else if (b.type === 'list') {
+        const u = document.createElement('ul'); u.className = 'blk-list';
+        b.items.forEach(i => { const li = document.createElement('li'); li.textContent = i; u.appendChild(li); });
+        box.appendChild(u);
       } else if (b.type === 'chips') {
         const d = document.createElement('div'); d.className = 'blk-chips';
         b.items.forEach(c => d.appendChild(chip(c))); box.appendChild(d);
@@ -174,6 +181,9 @@
     const sg = $('#suggestions'); sg.innerHTML = '';
     (ans.suggestions || []).forEach(c => sg.appendChild(chip(c)));
     $('#rate').hidden = true; $('#rate').classList.remove('done');
+    // long answers (lists, scholarships) scroll instead of being cut off
+    $('#answer').classList.toggle('long', ans.text.length > 220 || (ans.blocks || []).some(b => b.type === 'list'));
+    $('#answer').scrollTop = 0;
 
     // map + route panel
     if (ans.map) {
@@ -201,7 +211,8 @@
       if (p < 1) { const c = document.createElement('span'); c.className = 'caret'; el.appendChild(c); }
     };
     progress(0);
-    await Voice.speak(txt, ans.lang, progress);
+    // show the full text; speak the shorter "speech" version
+    await Voice.speak(ans.speech || txt, ans.lang, progress);
     if (my !== token) return;
     progress(1);
     busy = false;
@@ -290,6 +301,7 @@ async function toggleMic() {
   function goStandby() {
     token++; Voice.stopSpeaking(); Voice.cancelListen(); CampusMap.clear();
     listening = false; busy = false; $('#mic').classList.remove('live');
+    context = null;              // next visitor starts fresh
     document.body.classList.add('standby'); setSt('idle');
     $('#answer-body').hidden = true; $('#answer-empty').hidden = false;
     $('#route-body').hidden = true; $('#route-empty').hidden = false; heard('');

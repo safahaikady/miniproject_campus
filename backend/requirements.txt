@@ -5,3 +5,4 @@ edge-tts>=6.1
 gTTS>=2.5
 # Optional: offline speech recognition (see manual, section 4)
 vosk==0.3.45
+beautifulsoup4>=4.12

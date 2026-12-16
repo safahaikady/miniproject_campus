@@ -28,6 +28,8 @@ import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CACHE_DIR = os.path.join(ROOT, "data", "audio_cache")
+# Audio generated before the code moved into backend/ lives in the project's data folder.
+OLD_CACHE_DIR = os.path.join(os.path.dirname(ROOT), "data", "audio_cache")
 
 EDGE_VOICES = {"en": "en-IN-PrabhatNeural", "kn": "kn-IN-GaganNeural", "tu": "kn-IN-GaganNeural"}
 SARVAM_LANG = {"en": "en-IN", "kn": "kn-IN", "tu": "kn-IN"}
@@ -82,7 +84,8 @@ class TTSService:
 
     # ------------------------------------------------------------------ #
     def status(self) -> dict:
-        n = len([f for f in os.listdir(CACHE_DIR) if f.endswith((".mp3", ".wav"))]) if os.path.isdir(CACHE_DIR) else 0
+        n = len({f for d in (CACHE_DIR, OLD_CACHE_DIR) if os.path.isdir(d)
+                 for f in os.listdir(d) if f.endswith((".mp3", ".wav"))})
         return {
             "sarvam": {"configured": bool(self.sarvam_key), "breaker": self.breakers["sarvam"].state()},
             "edge_tts": {"installed": _mod_available("edge_tts"), "breaker": self.breakers["edge"].state()},
@@ -96,11 +99,12 @@ class TTSService:
         return hashlib.sha1(f"{lang}|{text}".encode("utf-8")).hexdigest()
 
     def _cache_get(self, key):
-        for ext, mime in (("mp3", "audio/mpeg"), ("wav", "audio/wav")):
-            p = os.path.join(CACHE_DIR, f"{key}.{ext}")
-            if os.path.exists(p):
-                with open(p, "rb") as f:
-                    return f.read(), mime
+        for folder in (CACHE_DIR, OLD_CACHE_DIR):
+            for ext, mime in (("mp3", "audio/mpeg"), ("wav", "audio/wav")):
+                p = os.path.join(folder, f"{key}.{ext}")
+                if os.path.exists(p):
+                    with open(p, "rb") as f:
+                        return f.read(), mime
         return None
 
     def _cache_put(self, key, data, mime):

@@ -16,7 +16,7 @@ import sys
 import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "backend"))
 
 from app import INTENTS            # noqa: E402
 from src.nlu.entities import ENTITIES   # noqa: E402

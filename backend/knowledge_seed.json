@@ -1,0 +1,555 @@
+{
+ "_note": "Starter knowledge, summarised (not copied word for word) from official smvitm.sode-edu.in pages read in November-December 2026. Please check it. The crawler replaces a page's starter text once it reads that page itself. Kannada and Tulu text needs review by native speakers.",
+ "chunks": [
+  {
+   "category": "about",
+   "topic": "About SMVITM",
+   "section": "Overview",
+   "text": "SMVITM (Shri Madhwa Vadiraja Institute of Technology and Management) is in Bantakal, Udupi district, Karnataka. It was founded in 2010 by the Shri Sode Vadiraja Mutt Education Trust. It is affiliated to VTU, approved by AICTE and recognised by the Government of Karnataka. It offers B.E. programmes and an MBA.",
+   "source_url": "https://smvitm.sode-edu.in/about-smvitm/",
+   "kn": "ಎಸ್‌ಎಂವಿಐಟಿಎಂ ಉಡುಪಿ ಜಿಲ್ಲೆಯ ಬಂಟಕಲ್‌ನಲ್ಲಿದೆ. ಇದನ್ನು 2010ರಲ್ಲಿ ಶ್ರೀ ಸೋದೆ ವಾದಿರಾಜ ಮಠ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ ಸ್ಥಾಪಿಸಿತು. ಇದು ವಿಟಿಯುಗೆ ಸಂಯೋಜಿತವಾಗಿದೆ ಮತ್ತು ಎಐಸಿಟಿಇ ಅನುಮೋದನೆ ಪಡೆದಿದೆ. ಇಲ್ಲಿ ಬಿ.ಇ. ಮತ್ತು ಎಂಬಿಎ ಕೋರ್ಸ್‌ಗಳಿವೆ.",
+   "tu": "ಎಸ್‌ಎಂವಿಐಟಿಎಂ ಉಡುಪಿ ಜಿಲ್ಲೆದ ಬಂಟಕಲ್‌ಡ್ ಉಂಡು. 2010ಡ್ ಶ್ರೀ ಸೋದೆ ವಾದಿರಾಜ ಮಠ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ ಸುರು ಮಲ್ತ್‌ಂಡ್. ವಿಟಿಯುಗು ಸೇರ್ದ್ ಉಂಡು, ಎಐಸಿಟಿಇ ಒಪ್ಪಿಗೆ ಉಂಡು. ಮುಲ್ಪ ಬಿ.ಇ. ಬೊಕ್ಕ ಎಂಬಿಎ ಕೋರ್ಸ್ ಉಂಡು."
+  },
+  {
+   "category": "courses",
+   "topic": "B.E. Program Admissions",
+   "section": "Offered Courses",
+   "text": "B.E. branches offered:\n• Computer Science and Engineering\n• Artificial Intelligence and Machine Learning\n• Artificial Intelligence and Data Science\n• Electronics and Communication Engineering\n• Mechanical Engineering\nPostgraduate: MBA (2 years).",
+   "source_url": "https://smvitm.sode-edu.in/admission/engineering/",
+   "kn": "ಬಿ.ಇ. ವಿಭಾಗಗಳು:\n• ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್\n• ಆರ್ಟಿಫಿಷಿಯಲ್ ಇಂಟೆಲಿಜೆನ್ಸ್ ಮತ್ತು ಮೆಷಿನ್ ಲರ್ನಿಂಗ್\n• ಆರ್ಟಿಫಿಷಿಯಲ್ ಇಂಟೆಲಿಜೆನ್ಸ್ ಮತ್ತು ಡೇಟಾ ಸೈನ್ಸ್\n• ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಮತ್ತು ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್\n• ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್\nಸ್ನಾತಕೋತ್ತರ: ಎಂಬಿಎ (2 ವರ್ಷ).",
+   "tu": "ಬಿ.ಇ. ವಿಭಾಗೊಲು:\n• ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಬೊಕ್ಕ ಎಂಜಿನಿಯರಿಂಗ್\n• ಆರ್ಟಿಫಿಷಿಯಲ್ ಇಂಟೆಲಿಜೆನ್ಸ್ ಬೊಕ್ಕ ಮೆಷಿನ್ ಲರ್ನಿಂಗ್\n• ಆರ್ಟಿಫಿಷಿಯಲ್ ಇಂಟೆಲಿಜೆನ್ಸ್ ಬೊಕ್ಕ ಡೇಟಾ ಸೈನ್ಸ್\n• ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಬೊಕ್ಕ ಕಮ್ಯುನಿಕೇಶನ್ ಎಂಜಿನಿಯರಿಂಗ್\n• ಮೆಕ್ಯಾನಿಕಲ್ ಎಂಜಿನಿಯರಿಂಗ್\nಎಂಬಿಎ (2 ವರ್ಷ) ಲಾ ಉಂಡು."
+  },
+  {
+   "category": "admissions",
+   "topic": "B.E. Program Admissions",
+   "section": "Admission Routes",
+   "text": "Ways to get B.E. admission:\n• CET (KEA): government quota through the Karnataka CET. College code E206.\n• COMED-K: through the COMED-K entrance test and allotment. College code E123.\n• Management quota: apply at the college office and take the college entrance test.\n• Lateral entry (2nd year): for diploma holders, through DCET.",
+   "source_url": "https://smvitm.sode-edu.in/admission/engineering/",
+   "kn": "ಬಿ.ಇ. ಪ್ರವೇಶದ ದಾರಿಗಳು:\n• ಸಿಇಟಿ (ಕೆಇಎ): ಸರ್ಕಾರಿ ಕೋಟಾ. ಕಾಲೇಜು ಕೋಡ್ E206.\n• ಕಾಮೆಡ್-ಕೆ: ಪ್ರವೇಶ ಪರೀಕ್ಷೆ ಮೂಲಕ. ಕಾಲೇಜು ಕೋಡ್ E123.\n• ಮ್ಯಾನೇಜ್ಮೆಂಟ್ ಕೋಟಾ: ಕಾಲೇಜು ಕಚೇರಿಯಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ಕಾಲೇಜಿನ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ.\n• ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ (2ನೇ ವರ್ಷ): ಡಿಪ್ಲೊಮಾ ಆದವರಿಗೆ ಡಿಸಿಇಟಿ ಮೂಲಕ.",
+   "tu": "ಬಿ.ಇ. ಪ್ರವೇಶದ ದಾರಿಲು:\n• ಸಿಇಟಿ (ಕೆಇಎ): ಸರ್ಕಾರಿ ಕೋಟಾ. ಕಾಲೇಜು ಕೋಡ್ E206.\n• ಕಾಮೆಡ್-ಕೆ: ಪ್ರವೇಶ ಪರೀಕ್ಷೆದ ಮೂಲಕ. ಕಾಲೇಜು ಕೋಡ್ E123.\n• ಮ್ಯಾನೇಜ್ಮೆಂಟ್ ಕೋಟಾ: ಕಾಲೇಜು ಕಚೇರಿಡ್ ಅರ್ಜಿ ಕೊರ್ದು ಕಾಲೇಜುದ ಪರೀಕ್ಷೆ ಬರೆಲೆ.\n• ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ (2ನೇ ವರ್ಷ): ಡಿಪ್ಲೊಮಾ ಆಯಿನಕ್ಲೆಗ್ ಡಿಸಿಇಟಿ ಮೂಲಕ."
+  },
+  {
+   "category": "eligibility",
+   "topic": "B.E. Program Admissions",
+   "section": "Eligibility Criteria",
+   "text": "Eligibility for B.E. under management quota: II PUC or 12th standard (or equivalent) with English, and at least 45% aggregate in Physics and Mathematics along with Chemistry, Biotechnology, Biology, Electronics or Computer.",
+   "source_url": "https://smvitm.sode-edu.in/admission/engineering/",
+   "kn": "ಮ್ಯಾನೇಜ್ಮೆಂಟ್ ಕೋಟಾದ ಬಿ.ಇ. ಅರ್ಹತೆ: ಇಂಗ್ಲಿಷ್ ಸಹಿತ II ಪಿಯುಸಿ ಅಥವಾ 12ನೇ ತರಗತಿ, ಮತ್ತು ಭೌತಶಾಸ್ತ್ರ, ಗಣಿತದ ಜೊತೆ ರಸಾಯನಶಾಸ್ತ್ರ, ಬಯೋಟೆಕ್ನಾಲಜಿ, ಜೀವಶಾಸ್ತ್ರ, ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಒಟ್ಟು ಕನಿಷ್ಠ 45% ಅಂಕ.",
+   "tu": "ಮ್ಯಾನೇಜ್ಮೆಂಟ್ ಕೋಟಾದ ಬಿ.ಇ. ಅರ್ಹತೆ: ಇಂಗ್ಲಿಷ್ ಸೇರ್ದ್ II ಪಿಯುಸಿ ಅತ್ತಂಡ 12ನೇ ತರಗತಿ, ಬೊಕ್ಕ ಭೌತಶಾಸ್ತ್ರ, ಗಣಿತದೊಟ್ಟುಗು ರಸಾಯನಶಾಸ್ತ್ರ, ಬಯೋಟೆಕ್ನಾಲಜಿ, ಜೀವಶಾಸ್ತ್ರ, ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಅತ್ತಂಡ ಕಂಪ್ಯೂಟರ್‌ಡ್ ಒಟ್ಟು ಕಮ್ಮಿಡ 45% ಅಂಕ."
+  },
+  {
+   "category": "hostel",
+   "topic": "Facilities",
+   "section": "Hostel",
+   "text": "SMVITM has separate hostels for boys and girls. Facilities include:\n• Filtered drinking water\n• Hot water round the clock\n• Laundry\n• Browsing centre and internet\n• Security\n• Diesel generator for power backup\n• Round-the-clock health support for residents",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಹುಡುಗರು ಮತ್ತು ಹುಡುಗಿಯರಿಗೆ ಪ್ರತ್ಯೇಕ ಹಾಸ್ಟೆಲ್‌ಗಳಿವೆ. ಸೌಲಭ್ಯಗಳು:\n• ಶುದ್ಧ ಕುಡಿಯುವ ನೀರು\n• 24 ಗಂಟೆ ಬಿಸಿ ನೀರು\n• ಲಾಂಡ್ರಿ\n• ಬ್ರೌಸಿಂಗ್ ಕೇಂದ್ರ ಮತ್ತು ಇಂಟರ್ನೆಟ್\n• ಭದ್ರತೆ\n• ಡೀಸೆಲ್ ಜನರೇಟರ್\n• ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ 24 ಗಂಟೆ ಆರೋಗ್ಯ ನೆರವು",
+   "tu": "ಗಂಡು ಜೋಕುಲೆಗ್ ಬೊಕ್ಕ ಪೊಣ್ಣು ಜೋಕುಲೆಗ್ ಬೇತೆ ಬೇತೆ ಹಾಸ್ಟೆಲ್ ಉಂಡು. ಸೌಲಭ್ಯೊಲು:\n• ಶುದ್ಧ ಪರ್ಪಿನ ನೀರ್\n• 24 ಗಂಟೆ ಬೆಚ್ಚ ನೀರ್\n• ಲಾಂಡ್ರಿ\n• ಬ್ರೌಸಿಂಗ್ ಸೆಂಟರ್ ಬೊಕ್ಕ ಇಂಟರ್ನೆಟ್\n• ಭದ್ರತೆ\n• ಡೀಸೆಲ್ ಜನರೇಟರ್\n• 24 ಗಂಟೆ ಆರೋಗ್ಯ ಸಹಾಯ"
+  },
+  {
+   "category": "library",
+   "topic": "Facilities",
+   "section": "Central Library",
+   "text": "The Central Library is in a three-storey block with about 1,300 square metres of built-up area.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯವು ಸುಮಾರು 1,300 ಚದರ ಮೀಟರ್ ವಿಸ್ತೀರ್ಣದ ಮೂರು ಮಹಡಿಯ ಕಟ್ಟಡದಲ್ಲಿದೆ.",
+   "tu": "ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ ಸುಮಾರು 1,300 ಚದರ ಮೀಟರ್‌ದ ಮೂಜಿ ಮಾಳಿಗೆದ ಕಟ್ಟಡೊಡು ಉಂಡು."
+  },
+  {
+   "category": "labs",
+   "topic": "Facilities",
+   "section": "Language Lab",
+   "text": "The college has a Language Lab with audio-visual equipment for English and soft-skill training.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಸಾಫ್ಟ್ ಸ್ಕಿಲ್ ತರಬೇತಿಗಾಗಿ ಆಡಿಯೋ-ವಿಜುವಲ್ ಉಪಕರಣಗಳಿರುವ ಭಾಷಾ ಪ್ರಯೋಗಾಲಯವಿದೆ.",
+   "tu": "ಇಂಗ್ಲಿಷ್ ಬೊಕ್ಕ ಸಾಫ್ಟ್ ಸ್ಕಿಲ್ ತರಬೇತಿಗ್ ಆಡಿಯೋ-ವಿಜುವಲ್ ಸಾಮಾನುಲು ಉಪ್ಪುನ ಭಾಷಾ ಲ್ಯಾಬ್ ಉಂಡು."
+  },
+  {
+   "category": "sports",
+   "topic": "Facilities",
+   "section": "Sports and Games",
+   "text": "There is a gym and facilities for cricket, football, basketball, volleyball and table tennis.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಜಿಮ್ ಹಾಗೂ ಕ್ರಿಕೆಟ್, ಫುಟ್ಬಾಲ್, ಬಾಸ್ಕೆಟ್‌ಬಾಲ್, ವಾಲಿಬಾಲ್ ಮತ್ತು ಟೇಬಲ್ ಟೆನಿಸ್ ಸೌಲಭ್ಯಗಳಿವೆ.",
+   "tu": "ಜಿಮ್ ಬೊಕ್ಕ ಕ್ರಿಕೆಟ್, ಫುಟ್ಬಾಲ್, ಬಾಸ್ಕೆಟ್‌ಬಾಲ್, ವಾಲಿಬಾಲ್, ಟೇಬಲ್ ಟೆನಿಸ್ ಸೌಲಭ್ಯ ಉಂಡು."
+  },
+  {
+   "category": "canteen",
+   "topic": "Facilities",
+   "section": "Cafeteria",
+   "text": "The cafeteria serves South Indian, North Indian and Chinese food, bakery items and ice cream.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಕ್ಯಾಂಟೀನ್‌ನಲ್ಲಿ ದಕ್ಷಿಣ ಭಾರತೀಯ, ಉತ್ತರ ಭಾರತೀಯ ಮತ್ತು ಚೈನೀಸ್ ಆಹಾರ, ಬೇಕರಿ ತಿಂಡಿ ಹಾಗೂ ಐಸ್‌ಕ್ರೀಂ ಸಿಗುತ್ತದೆ.",
+   "tu": "ಕ್ಯಾಂಟೀನ್‌ಡ್ ದಕ್ಷಿಣ ಭಾರತ, ಉತ್ತರ ಭಾರತ, ಚೈನೀಸ್ ಊಟ, ಬೇಕರಿ ತಿಂಡಿ ಬೊಕ್ಕ ಐಸ್‌ಕ್ರೀಂ ತಿಕ್ಕುಂಡು."
+  },
+  {
+   "category": "transport",
+   "topic": "Facilities",
+   "section": "Transportation",
+   "text": "The college runs buses on nine routes across Udupi district at a reasonable cost.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಕಾಲೇಜು ಉಡುಪಿ ಜಿಲ್ಲೆಯಲ್ಲಿ ಒಂಬತ್ತು ಮಾರ್ಗಗಳಲ್ಲಿ ಸಮಂಜಸ ದರದಲ್ಲಿ ಬಸ್ ಓಡಿಸುತ್ತದೆ.",
+   "tu": "ಕಾಲೇಜು ಉಡುಪಿ ಜಿಲ್ಲೆಡ್ ಒರ್ಂಬ ಮಾರ್ಗೊಡು ಕಮ್ಮಿ ದರೊಡು ಬಸ್ ಬುಡ್ಪುಂಡು."
+  },
+  {
+   "category": "wifi",
+   "topic": "Facilities",
+   "section": "Wi-Fi and Internet",
+   "text": "The campus has Wi-Fi backed by a 1048 Mbps leased line.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಕ್ಯಾಂಪಸ್‌ನಲ್ಲಿ 1048 Mbps ಲೀಸ್ಡ್ ಲೈನ್‌ನೊಂದಿಗೆ ವೈ-ಫೈ ಇದೆ.",
+   "tu": "ಕ್ಯಾಂಪಸ್‌ಡ್ 1048 Mbps ಲೈನ್‌ದ ವೈ-ಫೈ ಉಂಡು."
+  },
+  {
+   "category": "medical",
+   "topic": "Facilities",
+   "section": "Medical Aid",
+   "text": "Medical help includes emergency aid, doctors on call, a First Aid Room, wheelchair access and round-the-clock health support for hostel residents.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ತುರ್ತು ಚಿಕಿತ್ಸೆ, ಕರೆದಾಗ ಬರುವ ವೈದ್ಯರು, ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಕೊಠಡಿ, ವೀಲ್‌ಚೇರ್ ಸೌಲಭ್ಯ ಮತ್ತು ಹಾಸ್ಟೆಲ್ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ 24 ಗಂಟೆ ಆರೋಗ್ಯ ನೆರವು ಇದೆ.",
+   "tu": "ತುರ್ತು ಚಿಕಿತ್ಸೆ, ಲೆತ್ತಿನಗ ಬರ್ಪಿನ ಡಾಕ್ಟರ್, ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ ಕೋಣೆ, ವೀಲ್‌ಚೇರ್ ಬೊಕ್ಕ ಹಾಸ್ಟೆಲ್ ಜೋಕುಲೆಗ್ 24 ಗಂಟೆ ಆರೋಗ್ಯ ಸಹಾಯ ಉಂಡು."
+  },
+  {
+   "category": "atm",
+   "topic": "Facilities",
+   "section": "ATM",
+   "text": "There is a Karnataka Bank ATM on campus.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಕ್ಯಾಂಪಸ್‌ನಲ್ಲಿ ಕರ್ನಾಟಕ ಬ್ಯಾಂಕ್ ಎಟಿಎಂ ಇದೆ.",
+   "tu": "ಕ್ಯಾಂಪಸ್‌ಡ್ ಕರ್ನಾಟಕ ಬ್ಯಾಂಕ್ ಎಟಿಎಂ ಉಂಡು."
+  },
+  {
+   "category": "stationery",
+   "topic": "Facilities",
+   "section": "Stationery and Photocopy",
+   "text": "A subsidised stationery shop and photocopy centre is available for students.",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ರಿಯಾಯಿತಿ ದರದ ಸ್ಟೇಷನರಿ ಅಂಗಡಿ ಮತ್ತು ಜೆರಾಕ್ಸ್ ಕೇಂದ್ರವಿದೆ.",
+   "tu": "ವಿದ್ಯಾರ್ಥಿಲೆಗ್ ಕಮ್ಮಿ ದರದ ಸ್ಟೇಷನರಿ ಅಂಗಡಿ ಬೊಕ್ಕ ಜೆರಾಕ್ಸ್ ಸೆಂಟರ್ ಉಂಡು."
+  },
+  {
+   "category": "facilities",
+   "topic": "Facilities",
+   "section": "Campus Facilities",
+   "text": "Campus facilities:\n• Smart classrooms, seminar halls and an open-air auditorium\n• Central Library\n• Language Lab\n• Sports and gym\n• Wi-Fi\n• Boys' and girls' hostels\n• Cafeteria\n• College buses\n• Medical aid\n• Stationery and photocopy centre\n• ATM\n• Solar power, rainwater harvesting and sewage treatment plants",
+   "source_url": "https://smvitm.sode-edu.in/homepage-about/facilities/",
+   "kn": "ಕ್ಯಾಂಪಸ್ ಸೌಲಭ್ಯಗಳು:\n• ಸ್ಮಾರ್ಟ್ ತರಗತಿಗಳು, ಸೆಮಿನಾರ್ ಹಾಲ್‌ಗಳು, ಬಯಲು ರಂಗಮಂದಿರ\n• ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ\n• ಭಾಷಾ ಪ್ರಯೋಗಾಲಯ\n• ಕ್ರೀಡೆ ಮತ್ತು ಜಿಮ್\n• ವೈ-ಫೈ\n• ಹಾಸ್ಟೆಲ್‌ಗಳು\n• ಕ್ಯಾಂಟೀನ್\n• ಕಾಲೇಜು ಬಸ್\n• ವೈದ್ಯಕೀಯ ನೆರವು\n• ಸ್ಟೇಷನರಿ ಮತ್ತು ಜೆರಾಕ್ಸ್\n• ಎಟಿಎಂ\n• ಸೋಲಾರ್, ಮಳೆನೀರು ಕೊಯ್ಲು ಮತ್ತು ಕೊಳಚೆ ನೀರು ಶುದ್ಧೀಕರಣ ಘಟಕ",
+   "tu": "ಕ್ಯಾಂಪಸ್ ಸೌಲಭ್ಯೊಲು:\n• ಸ್ಮಾರ್ಟ್ ಕ್ಲಾಸ್, ಸೆಮಿನಾರ್ ಹಾಲ್, ಬಯಲು ರಂಗಮಂದಿರ\n• ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ\n• ಭಾಷಾ ಲ್ಯಾಬ್\n• ಗೊಬ್ಬು ಬೊಕ್ಕ ಜಿಮ್\n• ವೈ-ಫೈ\n• ಹಾಸ್ಟೆಲ್\n• ಕ್ಯಾಂಟೀನ್\n• ಕಾಲೇಜು ಬಸ್\n• ವೈದ್ಯಕೀಯ ಸಹಾಯ\n• ಸ್ಟೇಷನರಿ, ಜೆರಾಕ್ಸ್\n• ಎಟಿಎಂ\n• ಸೋಲಾರ್, ಬರ್ಸದ ನೀರ್ ಸಂಗ್ರಹ, ಕೊಳಚೆ ನೀರ್ ಶುದ್ಧೀಕರಣ"
+  },
+  {
+   "category": "placements",
+   "topic": "B.E Placement Cell",
+   "section": "Top Recruiters",
+   "text": "Recruiters listed by the Placement Cell include Accenture, Kyndryl, Wipro, Infosys, TCS, Ribbon, Unicourt, Mirafra, Robosoft and HP. Training partners include CodeChef and Be Practical.",
+   "source_url": "https://smvitm.sode-edu.in/b-e-placement-cell/",
+   "kn": "ಪ್ಲೇಸ್‌ಮೆಂಟ್ ಸೆಲ್ ಪಟ್ಟಿ ಮಾಡಿರುವ ಕಂಪನಿಗಳು: Accenture, Kyndryl, Wipro, Infosys, TCS, Ribbon, Unicourt, Mirafra, Robosoft ಮತ್ತು HP. ತರಬೇತಿ ಪಾಲುದಾರರು: CodeChef ಮತ್ತು Be Practical.",
+   "tu": "ಪ್ಲೇಸ್‌ಮೆಂಟ್ ಸೆಲ್ ಕೊರಿನ ಕಂಪನಿಲು: Accenture, Kyndryl, Wipro, Infosys, TCS, Ribbon, Unicourt, Mirafra, Robosoft, HP. ತರಬೇತಿ ಪಾಲುದಾರೆರ್: CodeChef, Be Practical."
+  },
+  {
+   "category": "placements",
+   "topic": "B.E Placement Cell",
+   "section": "Placement Officers",
+   "text": "Placement contacts: Mr. Roshan S Kotian, Head - Placement (placement@sode-edu.in, +91 9742406206); Mr. Shrikantha Mithanthaya, Assistant Placement Officer (+91 9916943300).",
+   "source_url": "https://smvitm.sode-edu.in/b-e-placement-cell/",
+   "kn": "ಪ್ಲೇಸ್‌ಮೆಂಟ್ ಸಂಪರ್ಕ: Mr. Roshan S Kotian, ಮುಖ್ಯಸ್ಥರು (+91 9742406206); Mr. Shrikantha Mithanthaya, ಸಹಾಯಕ ಅಧಿಕಾರಿ (+91 9916943300).",
+   "tu": "ಪ್ಲೇಸ್‌ಮೆಂಟ್ ಸಂಪರ್ಕ: Mr. Roshan S Kotian, ಮುಖ್ಯಸ್ಥೆರ್ (+91 9742406206); Mr. Shrikantha Mithanthaya, ಸಹಾಯಕ ಅಧಿಕಾರಿ (+91 9916943300)."
+  },
+  {
+   "category": "scholarship",
+   "topic": "Scholarships",
+   "section": "Government Scholarships",
+   "text": "Government scholarships listed by the college include:\n• SC and ST fee scholarships\n• OBC fee concession\n• Minority scholarship\n• MHRD scholarship\n• Pragathi scholarship for girl students\n• Labour Welfare scholarships\n• Fisheries and Agriculture scholarships\nEligibility depends on income, category and marks.",
+   "source_url": "https://smvitm.sode-edu.in/scholarship-government/",
+   "kn": "ಸರ್ಕಾರಿ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು:\n• ಎಸ್‌ಸಿ/ಎಸ್‌ಟಿ ಶುಲ್ಕ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಒಬಿಸಿ ಶುಲ್ಕ ರಿಯಾಯಿತಿ\n• ಅಲ್ಪಸಂಖ್ಯಾತರ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಎಂಎಚ್‌ಆರ್‌ಡಿ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ವಿದ್ಯಾರ್ಥಿನಿಯರಿಗೆ ಪ್ರಗತಿ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಕಾರ್ಮಿಕ, ಮೀನುಗಾರಿಕೆ ಮತ್ತು ಕೃಷಿ ವಿದ್ಯಾರ್ಥಿವೇತನ\nಅರ್ಹತೆ ಆದಾಯ, ವರ್ಗ ಮತ್ತು ಅಂಕಗಳ ಮೇಲೆ ಅವಲಂಬಿತ.",
+   "tu": "ಸರ್ಕಾರಿ ವಿದ್ಯಾರ್ಥಿವೇತನೊಲು:\n• ಎಸ್‌ಸಿ/ಎಸ್‌ಟಿ ಫೀಸ್ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಒಬಿಸಿ ಫೀಸ್ ರಿಯಾಯಿತಿ\n• ಅಲ್ಪಸಂಖ್ಯಾತರೆ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಎಂಎಚ್‌ಆರ್‌ಡಿ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಪೊಣ್ಣು ಜೋಕುಲೆಗ್ ಪ್ರಗತಿ ವಿದ್ಯಾರ್ಥಿವೇತನ\n• ಕಾರ್ಮಿಕ, ಮೀನುಗಾರಿಕೆ, ಕೃಷಿ ವಿದ್ಯಾರ್ಥಿವೇತನ\nಅರ್ಹತೆ ಆದಾಯ, ವರ್ಗ ಬೊಕ್ಕ ಅಂಕೊಡು ಉಂಡು."
+  },
+  {
+   "category": "scholarship",
+   "topic": "Scholarships",
+   "section": "Private and Management Scholarships",
+   "text": "Private scholarships include Vidyaposhak, Seetharam Jindal, Sujnana Nidhi, Reliance Foundation and JSW Foundation. The Sode Vadiraja Mutt Education Trust also gives management scholarships to lower-income and meritorious students.",
+   "source_url": "https://smvitm.sode-edu.in/scholarship-private-non_government/",
+   "kn": "ಖಾಸಗಿ ವಿದ್ಯಾರ್ಥಿವೇತನ: Vidyaposhak, Seetharam Jindal, Sujnana Nidhi, Reliance Foundation, JSW Foundation. ಸೋದೆ ವಾದಿರಾಜ ಮಠ ಎಜುಕೇಶನ್ ಟ್ರಸ್ಟ್ ಕೂಡ ಕಡಿಮೆ ಆದಾಯದ ಮತ್ತು ಪ್ರತಿಭಾವಂತ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ ನೀಡುತ್ತದೆ.",
+   "tu": "ಖಾಸಗಿ ವಿದ್ಯಾರ್ಥಿವೇತನ: Vidyaposhak, Seetharam Jindal, Sujnana Nidhi, Reliance Foundation, JSW Foundation. ಸೋದೆ ವಾದಿರಾಜ ಮಠ ಟ್ರಸ್ಟ್‌ಲಾ ಕಮ್ಮಿ ಆದಾಯದ ಬೊಕ್ಕ ಪ್ರತಿಭೆದ ವಿದ್ಯಾರ್ಥಿಲೆಗ್ ವಿದ್ಯಾರ್ಥಿವೇತನ ಕೊರ್ಪುಂಡು."
+  },
+  {
+   "category": "contact",
+   "topic": "Contact Us",
+   "section": "Phone and Email",
+   "text": "College office: +91 7483031199, +91 7483031200, 0820-2589182, info@sode-edu.in\nAdmission enquiry: +91 9611615001, 0820-2589183, admissionofficer@sode-edu.in",
+   "source_url": "https://smvitm.sode-edu.in/contact-us/locate-the-campus/",
+   "kn": "ಕಾಲೇಜು ಕಚೇರಿ: +91 7483031199, +91 7483031200, 0820-2589182, info@sode-edu.in\nಪ್ರವೇಶ ವಿಚಾರಣೆ: +91 9611615001, 0820-2589183, admissionofficer@sode-edu.in",
+   "tu": "ಕಾಲೇಜು ಕಚೇರಿ: +91 7483031199, +91 7483031200, 0820-2589182, info@sode-edu.in\nಪ್ರವೇಶ ವಿಚಾರಣೆ: +91 9611615001, 0820-2589183, admissionofficer@sode-edu.in"
+  },
+  {
+   "category": "address",
+   "topic": "Contact Us",
+   "section": "Address and Directions",
+   "text": "SMVITM, Vishwothama Nagar, Bantakal, Udupi 574 115. It is about 8 km from Udupi city, on the Katpadi-Belmannu road, roughly 6 km off the national highway (NH 66).",
+   "source_url": "https://smvitm.sode-edu.in/contact-us/locate-the-campus/",
+   "kn": "ಎಸ್‌ಎಂವಿಐಟಿಎಂ, ವಿಶ್ವೋತ್ತಮ ನಗರ, ಬಂಟಕಲ್, ಉಡುಪಿ 574 115. ಉಡುಪಿ ನಗರದಿಂದ ಸುಮಾರು 8 ಕಿ.ಮೀ, ಕಟಪಾಡಿ-ಬೆಳ್ಮಣ್ ರಸ್ತೆಯಲ್ಲಿದೆ. ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿ 66 ರಿಂದ ಸುಮಾರು 6 ಕಿ.ಮೀ.",
+   "tu": "ಎಸ್‌ಎಂವಿಐಟಿಎಂ, ವಿಶ್ವೋತ್ತಮ ನಗರ, ಬಂಟಕಲ್, ಉಡುಪಿ 574 115. ಉಡುಪಿಡ್ದ್ ಸುಮಾರು 8 ಕಿ.ಮೀ, ಕಟಪಾಡಿ-ಬೆಳ್ಮಣ್ ರಸ್ತೆಡ್ ಉಂಡು. ಹೆದ್ದಾರಿ 66ಡ್ದ್ ಸುಮಾರು 6 ಕಿ.ಮೀ."
+  },
+  {
+   "category": "principal",
+   "topic": "Principal",
+   "section": "Principal",
+   "text": "The Principal of SMVITM is Dr. Nagaraj Bhat, who is also a Professor of Computer Science and Engineering.",
+   "source_url": "https://smvitm.sode-edu.in/about-smvitm/principal/",
+   "kn": "ಎಸ್‌ಎಂವಿಐಟಿಎಂನ ಪ್ರಾಂಶುಪಾಲರು Dr. Nagaraj Bhat. ಅವರು ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಪ್ರಾಧ್ಯಾಪಕರೂ ಆಗಿದ್ದಾರೆ.",
+   "tu": "ಎಸ್‌ಎಂವಿಐಟಿಎಂದ ಪ್ರಾಂಶುಪಾಲೆರ್ Dr. Nagaraj Bhat. ಆರ್ ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಪ್ರೊಫೆಸರ್‌ಲಾ ಅಂದ್."
+  }
+ ],
+ "faculty": {
+  "cse": {
+   "source_url": "https://smvitm.sode-edu.in/departments/computer-science-engineering/",
+   "members": [
+    [
+     "Dr. Nagaraj Bhat",
+     "Professor and Principal"
+    ],
+    [
+     "Dr. Soumya J. Bhat",
+     "Associate Professor & Controller of Examinations"
+    ],
+    [
+     "Dr. Sadananda L",
+     "Associate Professor & Head"
+    ],
+    [
+     "Dr. Bharti Panjwani",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Surajit Deb Barma",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Mr. Deepak Rao M",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Sahana",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Savitha A Shenoy",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Rukmini Bhat B",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Yashaswini A.S",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Sowmya",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mrs. Preethi M.",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Raghavendra G. S.",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. R Soundharya",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Reshma",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Mahadevi",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Babitha Poojary",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Ashritha K P",
+     "Assistant Professor"
+    ],
+    [
+     "Mr. Raghavendra Joshi",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Ranjani",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. M.S. Rajeshwari",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Ashwitha C Thomas",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Pallavi Nayak",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Jovita Relasha Lewis",
+     "Assistant Professor"
+    ]
+   ]
+  },
+  "aiml": {
+   "source_url": "https://smvitm.sode-edu.in/departments/artificial-intelligence-and-machine-learning/",
+   "members": [
+    [
+     "Mr. Raghavendra I. Hegde",
+     "Assistant Professor (Senior) & Head"
+    ],
+    [
+     "Mr. Madhusoodhana Rao N",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Megha Rani",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Dr. Mamatha I.",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Vighnesh Shenoy",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Dr. Ganesha Prasad",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Ms. Ashwini K",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Mamatha",
+     "Assistant Professor"
+    ]
+   ]
+  },
+  "aids": {
+   "source_url": "https://smvitm.sode-edu.in/departments/artificial-intelligence-and-data-science/",
+   "members": [
+    [
+     "Dr. Tejaswini H",
+     "Assistant Professor & In-charge HOD"
+    ],
+    [
+     "Dr. Deepika B.V",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Shrivathsa T V",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Mr. Sunil S Haldankar",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Balachandra R Jogi",
+     "Assistant Professor"
+    ],
+    [
+     "Mr. Sarvesh S Rao",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Shalaka",
+     "Assistant Professor"
+    ]
+   ]
+  },
+  "ece": {
+   "source_url": "https://smvitm.sode-edu.in/departments/electronics-communication/",
+   "members": [
+    [
+     "Dr. Sachin S Bhat",
+     "Professor & Dean (R&C)"
+    ],
+    [
+     "Dr. Arun Upadhyaya",
+     "Associate Professor and Head"
+    ],
+    [
+     "Dr. Nagaraja Rao",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Shilpa Kamath S.",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Rashmi Samanth",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Mr. Chetan R",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Ms. Shashikala R",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Ms. Sowmya Bhat",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Mr. Sachin Prabhu",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Ms. Yogeshwary B H",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Akshatha Rao L",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Pavithra Poornima S",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Raghunatha",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Punith Bekal",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. David John Saldanha",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Manoj Kumar K",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Ms. Chandana",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Lahari Vaidya",
+     "Assistant Professor"
+    ],
+    [
+     "Mr. Ajesh",
+     "Assistant Professor"
+    ],
+    [
+     "Mr. Sandeepa Prabhu",
+     "Assistant Professor"
+    ],
+    [
+     "Mr. Ganesh U G",
+     "Assistant Professor"
+    ]
+   ]
+  },
+  "mech": {
+   "source_url": "https://smvitm.sode-edu.in/departments/mechanical-engineering/",
+   "members": [
+    [
+     "Dr. Sudarshan Rao K",
+     "Professor & Dean (Academics)"
+    ],
+    [
+     "Mr. Aditya Kudva S",
+     "Assistant Professor (Selection Grade) & In-charge HOD"
+    ],
+    [
+     "Dr. H. Udaya Prasanna",
+     "Professor on Contract"
+    ],
+    [
+     "Dr. Raja Yateesh Yadav",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Madhukara Nayak",
+     "Associate Professor"
+    ],
+    [
+     "Dr. Manjunatha S",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Dr. Bharath K. Bhat",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Mr. Sudhir",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Mr. Mallya Ananth Mohan",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Lt. Karthik V",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Hithesh Mendon",
+     "Assistant Professor"
+    ]
+   ]
+  },
+  "mba": {
+   "source_url": "https://smvitm.sode-edu.in/departments/master-of-business-administration-mba/",
+   "members": [
+    [
+     "Dr. Mahesh Vanjeri",
+     "Professor & Head"
+    ],
+    [
+     "Mr. Steevan Robert Tellis",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Mr. Varun Krishna",
+     "Assistant Professor (Senior)"
+    ],
+    [
+     "Dr. Neha Lakhotia",
+     "Assistant Professor (Selection Grade)"
+    ],
+    [
+     "Ms. Aurin Madtha",
+     "Assistant Professor"
+    ],
+    [
+     "Ms. Dhanya K",
+     "Assistant Professor"
+    ],
+    [
+     "Mr. Harish Belman",
+     "Visiting Faculty"
+    ],
+    [
+     "Mr. Jagdish Acharya",
+     "Visiting Faculty"
+    ],
+    [
+     "Mr. Vinod Dixit",
+     "Visiting Faculty"
+    ]
+   ]
+  }
+ }
+}

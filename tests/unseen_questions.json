@@ -1,0 +1,722 @@
+[
+ {
+  "q": "how do i get my daughter into this college",
+  "lang": "en",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "what documents should we bring for admision",
+  "lang": "en",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "can i join through comedk or only kcet",
+  "lang": "en",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "managment quota seat.. whats the process",
+  "lang": "en",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "lateral entry after diploma possible?",
+  "lang": "en",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "my son got 58% in pcm can he even apply",
+  "lang": "en",
+  "topic": "eligibility",
+  "dept": null
+ },
+ {
+  "q": "minimum marks required for BE",
+  "lang": "en",
+  "topic": "eligibility",
+  "dept": null
+ },
+ {
+  "q": "i did commerce in puc, am i eligible for engineering",
+  "lang": "en",
+  "topic": "eligibility",
+  "dept": null
+ },
+ {
+  "q": "criteria for mba admission??",
+  "lang": "en",
+  "topic": "eligibility",
+  "dept": "mba"
+ },
+ {
+  "q": "what all branches are there",
+  "lang": "en",
+  "topic": "courses",
+  "dept": null
+ },
+ {
+  "q": "when is the next india match",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "do you have any pg programmes here",
+  "lang": "en",
+  "topic": "courses",
+  "dept": null
+ },
+ {
+  "q": "is there something related to artificial intelligence i can study",
+  "lang": "en",
+  "topic": "courses",
+  "dept": null
+ },
+ {
+  "q": "tell me about computer science dept",
+  "lang": "en",
+  "topic": "dept_info",
+  "dept": "cse"
+ },
+ {
+  "q": "hows the mechanical branch here",
+  "lang": "en",
+  "topic": "dept_info",
+  "dept": "mech"
+ },
+ {
+  "q": "E and C department details",
+  "lang": "en",
+  "topic": "dept_info",
+  "dept": "ece"
+ },
+ {
+  "q": "whats special in aiml",
+  "lang": "en",
+  "topic": "dept_info",
+  "dept": "aiml"
+ },
+ {
+  "q": "AI and data science.. tell something",
+  "lang": "en",
+  "topic": "dept_info",
+  "dept": "aids"
+ },
+ {
+  "q": "who teaches in cs department",
+  "lang": "en",
+  "topic": "faculty",
+  "dept": "cse"
+ },
+ {
+  "q": "list of lecturers in mech",
+  "lang": "en",
+  "topic": "faculty",
+  "dept": "mech"
+ },
+ {
+  "q": "ece staff names pls",
+  "lang": "en",
+  "topic": "faculty",
+  "dept": "ece"
+ },
+ {
+  "q": "how many teachers are there for mba",
+  "lang": "en",
+  "topic": "faculty",
+  "dept": "mba"
+ },
+ {
+  "q": "who is the hod of cse",
+  "lang": "en",
+  "topic": "hod",
+  "dept": "cse"
+ },
+ {
+  "q": "aiml department head name?",
+  "lang": "en",
+  "topic": "hod",
+  "dept": "aiml"
+ },
+ {
+  "q": "i want to meet the head of electronics",
+  "lang": "en",
+  "topic": "hod",
+  "dept": "ece"
+ },
+ {
+  "q": "mech hod",
+  "lang": "en",
+  "topic": "hod",
+  "dept": "mech"
+ },
+ {
+  "q": "whos incharge of the data science branch",
+  "lang": "en",
+  "topic": "hod",
+  "dept": "aids"
+ },
+ {
+  "q": "who is the principal",
+  "lang": "en",
+  "topic": "principal",
+  "dept": null
+ },
+ {
+  "q": "can we meet the princpal sir",
+  "lang": "en",
+  "topic": "principal",
+  "dept": null
+ },
+ {
+  "q": "how much is the fee per year",
+  "lang": "en",
+  "topic": "fees",
+  "dept": null
+ },
+ {
+  "q": "total cost for 4 years roughly?",
+  "lang": "en",
+  "topic": "fees",
+  "dept": null
+ },
+ {
+  "q": "fees for mba",
+  "lang": "en",
+  "topic": "fees",
+  "dept": "mba"
+ },
+ {
+  "q": "any scholarship for poor students",
+  "lang": "en",
+  "topic": "scholarship",
+  "dept": null
+ },
+ {
+  "q": "we are SC category, is there any money help from govt",
+  "lang": "en",
+  "topic": "scholarship",
+  "dept": null
+ },
+ {
+  "q": "merit scholarship hai kya... i mean is there merit scholarship",
+  "lang": "en",
+  "topic": "scholarship",
+  "dept": null
+ },
+ {
+  "q": "placment record",
+  "lang": "en",
+  "topic": "placements",
+  "dept": null
+ },
+ {
+  "q": "which companies come for recruitment",
+  "lang": "en",
+  "topic": "placements",
+  "dept": null
+ },
+ {
+  "q": "will my son get a job after finishing here",
+  "lang": "en",
+  "topic": "placements",
+  "dept": null
+ },
+ {
+  "q": "highest package last year?",
+  "lang": "en",
+  "topic": "placements",
+  "dept": null
+ },
+ {
+  "q": "is hostel available for girls",
+  "lang": "en",
+  "topic": "hostel",
+  "dept": null
+ },
+ {
+  "q": "hostel",
+  "lang": "en",
+  "topic": "hostel",
+  "dept": null
+ },
+ {
+  "q": "we are from shimoga, where will she stay",
+  "lang": "en",
+  "topic": "hostel",
+  "dept": null
+ },
+ {
+  "q": "library timings",
+  "lang": "en",
+  "topic": "library",
+  "dept": null
+ },
+ {
+  "q": "how many books can a student borrow",
+  "lang": "en",
+  "topic": "library",
+  "dept": null
+ },
+ {
+  "q": "where is the libary",
+  "lang": "en",
+  "topic": "campus_directions",
+  "dept": null
+ },
+ {
+  "q": "which way to the canteen",
+  "lang": "en",
+  "topic": "campus_directions",
+  "dept": null
+ },
+ {
+  "q": "i need to go to the auditorium, how",
+  "lang": "en",
+  "topic": "campus_directions",
+  "dept": null
+ },
+ {
+  "q": "where can i park my car",
+  "lang": "en",
+  "topic": "campus_directions",
+  "dept": null
+ },
+ {
+  "q": "are there good computer labs",
+  "lang": "en",
+  "topic": "labs",
+  "dept": null
+ },
+ {
+  "q": "what labs does the electronics dept have",
+  "lang": "en",
+  "topic": "labs",
+  "dept": "ece"
+ },
+ {
+  "q": "college bus from udupi?",
+  "lang": "en",
+  "topic": "transport",
+  "dept": null
+ },
+ {
+  "q": "is there bus facility from karkala side",
+  "lang": "en",
+  "topic": "transport",
+  "dept": null
+ },
+ {
+  "q": "do you people have a cricket ground",
+  "lang": "en",
+  "topic": "sports",
+  "dept": null
+ },
+ {
+  "q": "what sports activities are there",
+  "lang": "en",
+  "topic": "sports",
+  "dept": null
+ },
+ {
+  "q": "is food available inside campus",
+  "lang": "en",
+  "topic": "canteen",
+  "dept": null
+ },
+ {
+  "q": "canteen is veg only or non veg also",
+  "lang": "en",
+  "topic": "canteen",
+  "dept": null
+ },
+ {
+  "q": "do we get wifi",
+  "lang": "en",
+  "topic": "wifi",
+  "dept": null
+ },
+ {
+  "q": "internet in hostel and classrooms, is it free wifi",
+  "lang": "en",
+  "topic": "wifi",
+  "dept": null
+ },
+ {
+  "q": "if a student falls sick what happens",
+  "lang": "en",
+  "topic": "medical",
+  "dept": null
+ },
+ {
+  "q": "is there a doctor or first aid on campus",
+  "lang": "en",
+  "topic": "medical",
+  "dept": null
+ },
+ {
+  "q": "what facilities do you have",
+  "lang": "en",
+  "topic": "facilities",
+  "dept": null
+ },
+ {
+  "q": "any atm close by??",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "where is this college exactly",
+  "lang": "en",
+  "topic": "college_address",
+  "dept": null
+ },
+ {
+  "q": "how to reach bantakal from udupi railway station",
+  "lang": "en",
+  "topic": "college_address",
+  "dept": null
+ },
+ {
+  "q": "postal address for sending documents",
+  "lang": "en",
+  "topic": "college_address",
+  "dept": null
+ },
+ {
+  "q": "phone number of the office",
+  "lang": "en",
+  "topic": "contact",
+  "dept": null
+ },
+ {
+  "q": "mail id to contact admission section",
+  "lang": "en",
+  "topic": "contact",
+  "dept": null
+ },
+ {
+  "q": "whom should i call for more info",
+  "lang": "en",
+  "topic": "contact",
+  "dept": null
+ },
+ {
+  "q": "when was the college started",
+  "lang": "en",
+  "topic": "about",
+  "dept": null
+ },
+ {
+  "q": "is it affiliated to VTU",
+  "lang": "en",
+  "topic": "about",
+  "dept": null
+ },
+ {
+  "q": "is the college NAAC accredited",
+  "lang": "en",
+  "topic": "about",
+  "dept": null
+ },
+ {
+  "q": "who runs this institution, which trust",
+  "lang": "en",
+  "topic": "about",
+  "dept": null
+ },
+ {
+  "q": "whats the weather like today",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "is there a swimming pool",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "any good movie theatre nearby",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "who won the ipl match yesterday",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "does metro come till here",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "can you book a flight ticket for me",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "what is todays gold rate",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "whats the wifi.. no wait, where is the nearest petrol bunk",
+  "lang": "en",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "ನಮ್ಮ ಮಗನನ್ನು ಈ ಕಾಲೇಜಿಗೆ ಸೇರಿಸೋದು ಹೇಗೆ?",
+  "lang": "kn",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "ಅಡ್ಮಿಷನ್‌ಗೆ ಯಾವ documents ಬೇಕು",
+  "lang": "kn",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "ಇಂಜಿನಿಯರಿಂಗ್ ಸೇರೋಕೆ ಪಿಯುಸಿಯಲ್ಲಿ ಎಷ್ಟು ಮಾರ್ಕ್ಸ್ ಬೇಕು",
+  "lang": "kn",
+  "topic": "eligibility",
+  "dept": null
+ },
+ {
+  "q": "ಇಲ್ಲಿ ಯಾವ ಯಾವ ಬ್ರಾಂಚ್ ಇದೆ?",
+  "lang": "kn",
+  "topic": "courses",
+  "dept": null
+ },
+ {
+  "q": "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ವಿಭಾಗದ ಬಗ್ಗೆ ಹೇಳಿ",
+  "lang": "kn",
+  "topic": "dept_info",
+  "dept": "cse"
+ },
+ {
+  "q": "mechanical department ಹೇಗಿದೆ",
+  "lang": "kn",
+  "topic": "dept_info",
+  "dept": "mech"
+ },
+ {
+  "q": "ಇಸಿ ಡಿಪಾರ್ಟ್ಮೆಂಟ್ ಟೀಚರ್ಸ್ ಯಾರು ಯಾರು",
+  "lang": "kn",
+  "topic": "faculty",
+  "dept": "ece"
+ },
+ {
+  "q": "AIML HOD ಯಾರು?",
+  "lang": "kn",
+  "topic": "hod",
+  "dept": "aiml"
+ },
+ {
+  "q": "ಪ್ರಿನ್ಸಿಪಾಲ್ ಹೆಸರು ಏನು",
+  "lang": "kn",
+  "topic": "principal",
+  "dept": null
+ },
+ {
+  "q": "ವರ್ಷಕ್ಕೆ ಫೀಸ್ ಎಷ್ಟಾಗುತ್ತೆ",
+  "lang": "kn",
+  "topic": "fees",
+  "dept": null
+ },
+ {
+  "q": "ಸ್ಕಾಲರ್‌ಶಿಪ್ ಸಿಗುತ್ತಾ?",
+  "lang": "kn",
+  "topic": "scholarship",
+  "dept": null
+ },
+ {
+  "q": "placement ಹೇಗಿದೆ ಇಲ್ಲಿ, ಕೆಲಸ ಸಿಗುತ್ತಾ",
+  "lang": "kn",
+  "topic": "placements",
+  "dept": null
+ },
+ {
+  "q": "ಹುಡುಗಿಯರಿಗೆ ಹಾಸ್ಟೆಲ್ ಇದೆಯಾ",
+  "lang": "kn",
+  "topic": "hostel",
+  "dept": null
+ },
+ {
+  "q": "ಲೈಬ್ರರಿ ಎಲ್ಲಿದೆ?",
+  "lang": "kn",
+  "topic": "campus_directions",
+  "dept": null
+ },
+ {
+  "q": "ಲೈಬ್ರರಿಯಲ್ಲಿ ಪುಸ್ತಕ ಎಷ್ಟು ದಿನ ಇಟ್ಟುಕೊಳ್ಳಬಹುದು",
+  "lang": "kn",
+  "topic": "library",
+  "dept": null
+ },
+ {
+  "q": "ಉಡುಪಿಯಿಂದ ಕಾಲೇಜ್ ಬಸ್ ಇದೆಯಾ",
+  "lang": "kn",
+  "topic": "transport",
+  "dept": null
+ },
+ {
+  "q": "ಇವತ್ತಿನ ಕ್ರಿಕೆಟ್ ಸ್ಕೋರ್ ಎಷ್ಟು",
+  "lang": "kn",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "ಕ್ಯಾಂಟೀನ್‌ನಲ್ಲಿ ಊಟ ಸಿಗುತ್ತಾ",
+  "lang": "kn",
+  "topic": "canteen",
+  "dept": null
+ },
+ {
+  "q": "campus ಅಲ್ಲಿ wifi ಇದ್ಯಾ",
+  "lang": "kn",
+  "topic": "wifi",
+  "dept": null
+ },
+ {
+  "q": "ಹುಷಾರಿಲ್ಲ ಅಂದ್ರೆ ಡಾಕ್ಟರ್ ವ್ಯವಸ್ಥೆ ಇದೆಯಾ",
+  "lang": "kn",
+  "topic": "medical",
+  "dept": null
+ },
+ {
+  "q": "ಈ ಕಾಲೇಜು ಎಲ್ಲಿದೆ, ಹೇಗೆ ಬರೋದು",
+  "lang": "kn",
+  "topic": "college_address",
+  "dept": null
+ },
+ {
+  "q": "ಆಫೀಸ್ ಫೋನ್ ನಂಬರ್ ಕೊಡಿ",
+  "lang": "kn",
+  "topic": "contact",
+  "dept": null
+ },
+ {
+  "q": "ಈ ಕಾಲೇಜು ಯಾವಾಗ ಶುರುವಾಯ್ತು",
+  "lang": "kn",
+  "topic": "about",
+  "dept": null
+ },
+ {
+  "q": "ಇವತ್ತು ಮಳೆ ಬರುತ್ತಾ?",
+  "lang": "kn",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "ಹತ್ತಿರದಲ್ಲಿ ಸಿನಿಮಾ ಥಿಯೇಟರ್ ಇದೆಯಾ",
+  "lang": "kn",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "ಈ ಕಾಲೇಜ್‌ಗ್ ಸೇರುನು ಎಂಚ?",
+  "lang": "tu",
+  "topic": "admissions",
+  "dept": null
+ },
+ {
+  "q": "ಮುಲ್ಪ ಒವ್ವೊವು ಕೋರ್ಸ್ ಉಂಡು",
+  "lang": "tu",
+  "topic": "courses",
+  "dept": null
+ },
+ {
+  "q": "ಸಿಎಸ್ ಡಿಪಾರ್ಟ್ಮೆಂಟ್‌ದ HOD ಏರ್?",
+  "lang": "tu",
+  "topic": "hod",
+  "dept": "cse"
+ },
+ {
+  "q": "ಪ್ರಿನ್ಸಿಪಾಲ್ ಏರ್ ಮುಲ್ಪ",
+  "lang": "tu",
+  "topic": "principal",
+  "dept": null
+ },
+ {
+  "q": "ಒಂಜಿ ವರ್ಸೊಗು ಫೀಸ್ ಏತ್ ಆಪುಂಡು",
+  "lang": "tu",
+  "topic": "fees",
+  "dept": null
+ },
+ {
+  "q": "ಎನ್ನ ಮಗಳೆಗ್ ಹಾಸ್ಟೆಲ್ ತಿಕ್ಕುಂಡಾ",
+  "lang": "tu",
+  "topic": "hostel",
+  "dept": null
+ },
+ {
+  "q": "ಲೈಬ್ರರಿ ಓಲು ಉಂಡು?",
+  "lang": "tu",
+  "topic": "campus_directions",
+  "dept": null
+ },
+ {
+  "q": "ಉಡುಪಿಡ್ದ್ ಬಸ್ ಉಂಡಾ ಕಾಲೇಜ್‌ಗ್",
+  "lang": "tu",
+  "topic": "transport",
+  "dept": null
+ },
+ {
+  "q": "ಕ್ಯಾಂಟೀನ್‌ಡ್ ತಿನರೆ ದಾದ ತಿಕ್ಕುಂಡು",
+  "lang": "tu",
+  "topic": "canteen",
+  "dept": null
+ },
+ {
+  "q": "ಕಲ್ತ್ ಆಯಿ ಬೊಕ್ಕ ಬೇಲೆ ತಿಕ್ಕುಂಡಾ",
+  "lang": "tu",
+  "topic": "placements",
+  "dept": null
+ },
+ {
+  "q": "ಮೆಕ್ಯಾನಿಕಲ್‌ಡ್ ಏರೆಲ್ಲಾ ಮಾಸ್ಟ್ರ್ ಉಲ್ಲೆರ್",
+  "lang": "tu",
+  "topic": "faculty",
+  "dept": "mech"
+ },
+ {
+  "q": "ಗೊಬ್ಬರೆ ಗ್ರೌಂಡ್ ಉಂಡಾ",
+  "lang": "tu",
+  "topic": "sports",
+  "dept": null
+ },
+ {
+  "q": "ಕಾಲೇಜ್‌ದ ಫೋನ್ ನಂಬರ್ ಕೊರ್ಲೆ",
+  "lang": "tu",
+  "topic": "contact",
+  "dept": null
+ },
+ {
+  "q": "ಇನಿ ಬರ್ಸ ಬರ್ಪುಂಡಾ",
+  "lang": "tu",
+  "topic": "unknown",
+  "dept": null
+ },
+ {
+  "q": "ಮುಲ್ಪ ಕೈತಲ್ ಸಿನೆಮಾ ಟಾಕೀಸ್ ಓಲು ಉಂಡು",
+  "lang": "tu",
+  "topic": "unknown",
+  "dept": null
+ }
+]
